@@ -5538,3 +5538,567 @@ org.eclipse.core.commands.ExecutionException: Maven Goal Execution command is in
 	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:615)
 	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:563)
 	at org.eclipse.equinox.launcher.Main.run(Main.java:1415)
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:23:54.574
+!MESSAGE Direct modification of compileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:23:54.574
+!MESSAGE Direct modification of compileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:23:54.575
+!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:23:54.575
+!MESSAGE Direct modification of testCompileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:06.954
+!MESSAGE [Info]	[fetchCompletions] Request 4e16c8cc-5d13-4142-841a-d4d3b36fc079 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 518.3234000001103ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:06.955
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:07.279
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:07.280
+!MESSAGE [Info]	[fetchCompletions] Request 5b74d8a2-9021-42b4-9a1f-c0501db9e648 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 275.08430000022054ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:08.342
+!MESSAGE [Info]	[fetchCompletions] Request 0e716ccc-1e5a-4a64-b14d-2782d485525a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 337.1483000004664ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:08.349
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:08.644
+!MESSAGE [Info]	[fetchCompletions] Request 4a678e6e-91fa-48ca-9a4c-6b302faa41ef at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 284.6117000002414ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:08.697
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.046
+!MESSAGE [Info]	[fetchCompletions] Request c91d3159-f3e0-4483-b13a-c8f13f78a511 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 269.86219999939203ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.091
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.496
+!MESSAGE [Info]	[fetchCompletions] Request d7de7ebe-391e-48fc-a258-68079a6a694a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 258.58279999997467ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.565
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.911
+!MESSAGE [Info]	[fetchCompletions] Request 4be60a0c-79a3-4ed2-ab18-d575c7ca9c75 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 269.935899999924ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:09.919
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:12.458
+!MESSAGE [Info]	[fetchCompletions] Request 238767d6-79b8-4705-8666-6ebba6eb276e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 319.31400000024587ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:12.462
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:12.906
+!MESSAGE [Info]	[fetchCompletions] Request 80f45c50-d4ae-4640-b9d7-8560e4413000 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 267.30680000036955ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:12.911
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:16.364
+!MESSAGE [Info]	[fetchCompletions] Request 168659f5-c811-478c-b297-269242f6201f at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 451.4189999997616ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:16.377
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:16.655
+!MESSAGE [Info]	[fetchCompletions] Request c6f62b2a-ae80-406d-bc07-a9ce5f883e91 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 267.74430000036955ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:16.700
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:17.105
+!MESSAGE [Info]	[fetchCompletions] Request b98858d3-cd43-4c07-82f9-459e335f74f5 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 249.92500000074506ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:17.138
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:17.737
+!MESSAGE [Info]	[fetchCompletions] Request 89a2cfee-4814-4a50-b73f-b594b182e2dc at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 270.0287000006065ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:17.744
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:18.907
+!MESSAGE [Info]	[fetchCompletions] Request 8c91dddf-e942-4867-a4c0-690316fd5e9a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 265.1932000005618ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:18.940
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:19.315
+!MESSAGE [Info]	[fetchCompletions] Request 0faebed4-6d7f-478c-a7d5-ceccb99ac0ec at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 348.2658999999985ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:19.383
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:20.298
+!MESSAGE [Info]	[fetchCompletions] Request 76c646ef-46c1-42b4-bb90-7eb4f1864d92 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 264.28000000026077ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:20.354
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:21.636
+!MESSAGE [Info]	[fetchCompletions] Request ab7ba014-33fa-41f0-8ce0-aedcd25fb9f3 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 259.657300000079ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:21.679
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:21.978
+!MESSAGE [Info]	[fetchCompletions] Request 8548c9ca-9af6-48e9-a569-866b6c2ae637 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 284.3959999997169ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:22.000
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:24.081
+!MESSAGE [Info]	[fetchCompletions] Request efe6aeb9-9087-459d-b004-5930448aff85 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 254.32299999985844ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:24.168
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:27.176
+!MESSAGE [Info]	[fetchCompletions] Request 5b6b2496-43a0-4a7d-bf61-571c39519d6a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 297.6483000004664ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:27.203
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:27.925
+!MESSAGE [Info]	[fetchCompletions] Request e62ef630-c6fd-4a62-b61b-8e39d0bdecac at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 266.0443000001833ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:27.934
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:28.532
+!MESSAGE [Info]	[fetchCompletions] Request 756f0110-380c-4a72-b9dd-fabcf8cbbdfa at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 238.35599999967963ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:28.607
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:28.877
+!MESSAGE [Info]	[fetchCompletions] Request 319246e9-c496-40cc-924c-33f6956be616 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 245.07379999943078ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:28.887
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:32.554
+!MESSAGE [Info]	[fetchCompletions] Request 6aa985ca-ed2f-46ab-b76f-22a8735d2c76 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 263.1547999996692ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:32.561
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:32.887
+!MESSAGE [Info]	[fetchCompletions] Request 40e3f83b-203f-4401-83a4-e2d6b7e8315b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 318.463399999775ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:32.894
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:33.323
+!MESSAGE [Info]	[fetchCompletions] Request 497b8f8a-f6a2-4cf6-b0ed-33521906ee3d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 379.2204999998212ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:33.324
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:33.786
+!MESSAGE [Info]	[fetchCompletions] Request 865a3590-26d0-4eee-ad14-3ed86a318824 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 444.22850000020117ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:33.795
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:34.212
+!MESSAGE [Info]	[fetchCompletions] Request 8c19b6cf-abfe-4711-b4b5-79c8b8c6869e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 270.14520000014454ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:34.240
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:34.479
+!MESSAGE [Info]	[fetchCompletions] Request 77daea92-cc28-4b6c-8817-231ec40d8b10 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 227.1862000003457ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:34.543
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [null]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:35.949
+!MESSAGE [Info]	[fetchCompletions] Request 214b2122-9537-4b9e-9ff5-d320c2d7e3a5 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 287.53700000047684ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:24:35.960
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:25:01.925
+!MESSAGE Direct modification of compileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:25:01.925
+!MESSAGE Direct modification of compileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:25:01.926
+!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:25:01.926
+!MESSAGE Direct modification of testCompileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:04.181
+!MESSAGE [Info]	[fetchCompletions] Request e943f3d4-acae-4a21-b1bf-da6e5847d798 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 382.2505999999121ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:04.181
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:07.064
+!MESSAGE [Info]	[fetchCompletions] Request 5d6d130b-2035-449a-b1da-ee9c32023e2f at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 270.8435999993235ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:07.245
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:07.766
+!MESSAGE [Info]	[fetchCompletions] Request 7a0c62a1-fa66-4a31-8894-099856c2e94e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 308.1933000003919ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:07.771
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:10.075
+!MESSAGE [Info]	[fetchCompletions] Request cec5a55c-03f4-43c6-b5e5-806dd58536f2 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 264.86159999947995ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:25:10.076
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:28:57.238
+!MESSAGE [Info]	[fetchCompletions] Request a5014d29-b7de-49f3-b854-e908fbbcd099 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 476.95000000018626ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:28:57.241
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:01.963
+!MESSAGE [Info]	[fetchCompletions] Request c988e947-89c6-4d44-aca5-0c414c48502e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 227.46040000021458ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:01.966
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:04.586
+!MESSAGE [Info]	[fetchCompletions] Request bea64108-5eba-4777-815f-337877713296 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 258.56170000042766ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:04.594
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:05.720
+!MESSAGE [Info]	[fetchCompletions] Request ad3b4585-ec03-44dd-9af5-c41086e9b2c5 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 249.84219999983907ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:05.725
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.447
+!MESSAGE [Info]	[fetchCompletions] Request 632b94b1-6036-40c3-a0bb-136c4d031c51 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 340.2253000000492ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.450
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.690
+!MESSAGE [Info]	[fetchCompletions] Request c8a955b6-8ceb-4d6f-bb18-ac7e8002b221 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 224.21740000043064ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.690
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.914
+!MESSAGE [Info]	[fetchCompletions] Request 4303c6d0-3a8c-4f99-8a63-0dc08617be88 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 202.9902999997139ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:06.915
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:07.169
+!MESSAGE [Info]	[fetchCompletions] Request f5f82ac2-f695-47b7-8ae7-2a36bda5870b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 243.68549999967217ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:07.175
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:14.242
+!MESSAGE [Info]	[fetchCompletions] Request d3477a96-8fed-4bf9-8894-1f129890b252 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 258.5330999996513ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:29:14.381
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:25.607
+!MESSAGE [Info]	[fetchCompletions] Request 009ceb5e-6b31-473f-8499-d8c68ae5752d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 269.625ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:25.652
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:31.025
+!MESSAGE [Info]	[fetchCompletions] Request 3d1a37fa-aad9-4cee-bcaa-379dd034ee23 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 304.9869999997318ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:31.027
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:33.404
+!MESSAGE [Info]	[fetchCompletions] Request 419395a2-ab03-4635-8ba5-de1ead3a5002 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 287.13879999984056ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:33.512
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:34.563
+!MESSAGE [Info]	[code-referencing] Calling Match
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:35.276
+!MESSAGE [Info]	[code-referencing] No match found
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:36.680
+!MESSAGE [Info]	[fetchCompletions] Request ce4eed63-bd3b-42f1-b097-5d9acae4ca26 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 258.8300000000745ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:36.766
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:37.012
+!MESSAGE [Info]	[fetchCompletions] Request e9d13f67-e228-40f5-a48a-ea6f0677c17c at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 234.87289999984205ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:37.067
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:37.443
+!MESSAGE [Info]	[fetchCompletions] Request 905a67bd-c293-4040-af05-41caffe4104f at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 239.18959999922663ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:37.465
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:49.171
+!MESSAGE [Info]	[fetchCompletions] Request dbed7811-0ea0-4d2a-96ed-2a75c62ab01d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 1313.6008000001311ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:49.200
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:49.521
+!MESSAGE [Info]	[fetchCompletions] Request 5bcf2b4d-5535-4f32-bb99-d890111c0b34 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 303.4756000004709ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:49.608
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:50.026
+!MESSAGE [Info]	[fetchCompletions] Request d899b5c1-70f5-49c6-b5b6-a691704ada4b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 406.38159999996424ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:50.027
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:50.811
+!MESSAGE [Info]	[code-referencing] Calling Match
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:51.041
+!MESSAGE [Info]	[code-referencing] No match found
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:55.112
+!MESSAGE [Info]	[fetchCompletions] Request d6862295-cd89-4800-bed5-c4e728326bf9 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 292.22390000056475ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:55.127
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:55.493
+!MESSAGE [Info]	[fetchCompletions] Request b6f22d24-448d-41a3-8db0-4fa7cc97ac83 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 233.71490000002086ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:55.542
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:56.475
+!MESSAGE [Info]	[fetchCompletions] Request f75ca373-800c-46fd-b8f6-73adca9ecb6d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 246.01310000009835ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:56.588
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:56.851
+!MESSAGE [Info]	[fetchCompletions] Request 5f184d7f-e117-4c5a-a520-f09cbb771540 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 242.9183999998495ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:56.851
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:57.978
+!MESSAGE [Info]	[code-referencing] Calling Match
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:30:58.167
+!MESSAGE [Info]	[code-referencing] No match found
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:00.199
+!MESSAGE [Info]	[fetchCompletions] Request e9c8d132-6609-45bb-aef6-edaaf6c62a69 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 241.68379999976605ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:00.277
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:00.837
+!MESSAGE [Info]	[fetchCompletions] Request 1d712369-df1f-46a2-bf30-78d3765872ca at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 237.03019999992102ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:00.878
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:03.699
+!MESSAGE [Info]	[fetchCompletions] Request 0b0ce847-bfc0-4cda-ac01-7adb6a266a96 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 346.4601000007242ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:03.710
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.030
+!MESSAGE [Info]	[fetchCompletions] Request 36761939-e20b-4697-ac38-19c77fa949ed at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 233.87809999939054ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.071
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.499
+!MESSAGE [Info]	[fetchCompletions] Request e87e9bf7-43fa-4110-854b-afa966109149 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 351.4513999996707ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.538
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.827
+!MESSAGE [Info]	[fetchCompletions] Request 6b53f6fc-dad4-4468-971a-dd2c69c72e92 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 281.95480000041425ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:05.875
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.123
+!MESSAGE [Info]	[fetchCompletions] Request c829e9f6-d44f-461a-af95-f87dcdc45acb at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 232.36249999981374ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.171
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.452
+!MESSAGE [Info]	[fetchCompletions] Request 6f5b9c90-98a3-406b-acb4-f06a8c2b5b56 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 274.36739999987185ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.512
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.736
+!MESSAGE [Info]	[fetchCompletions] Request e5f25a68-d8f4-4235-b560-d2d141f9229a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 216.74490000028163ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:31:06.778
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:12.132
+!MESSAGE [Info]	[fetchCompletions] Request 8cd23d2b-5604-4f47-ad17-a6e5515816e7 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 669.7073999997228ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:12.133
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:15.337
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:15.337
+!MESSAGE [Info]	[fetchCompletions] Request a489a654-e572-429a-aef1-cfbf0a2d7fe3 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 309.62320000026375ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:22.014
+!MESSAGE [Info]	[fetchCompletions] Request c64f9919-0fd9-4326-a02a-7a9ab523538c at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 784.0590000003576ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:22.015
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:22.386
+!MESSAGE [Info]	[fetchCompletions] Request a5db41e9-6ece-4273-9d67-426c27064166 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 358.51739999931306ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:22.389
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:27.627
+!MESSAGE [Info]	[fetchCompletions] Request 47930719-1876-40a0-9bed-781aab1af72d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 276.7725999997929ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:27.638
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:34.167
+!MESSAGE [Info]	[fetchCompletions] Request f972ed1f-5ddc-4b95-9da8-3dbfaab85bcf at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 303.10449999943376ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-11 14:33:34.172
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:33:36.200
+!MESSAGE Direct modification of compileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:33:36.201
+!MESSAGE Direct modification of compileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:33:36.201
+!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:33:36.201
+!MESSAGE Direct modification of testCompileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:34:06.978
+!MESSAGE Direct modification of compileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:34:06.978
+!MESSAGE Direct modification of compileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:34:06.978
+!MESSAGE Direct modification of testCompileSourceRoots through clear() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY org.eclipse.m2e.logback.appender 2 0 2026-12-11 14:34:06.979
+!MESSAGE Direct modification of testCompileSourceRoots through add() is deprecated and will not work in Maven 4.0.0. Please use the add/remove methods instead. If you're using a plugin that causes this warning, please upgrade to the latest version and report an issue if the warning persists. To disable these warnings, set -Dmaven.project.sourceRoots.warningsDisabled=true on the command line, in the .mvn/maven.config file, or in project POM properties.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.028
+!MESSAGE [Info] Document is null for editor: application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.028
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/Eureka_service/src/main/resources/application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.046
+!MESSAGE [Info] Document is null for editor: ReservoirsServiceApplication.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.047
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/ReservoirsServiceApplication.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.062
+!MESSAGE [Info] Document is null for editor: application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.062
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/resources/application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.091
+!MESSAGE [Info] Document is null for editor: Reservoir.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.092
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Models/Reservoir.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.116
+!MESSAGE [Info] Document is null for editor: StatutReservoir.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.117
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Models/StatutReservoir.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.133
+!MESSAGE [Info] Document is null for editor: MesureNiveau.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.134
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Models/MesureNiveau.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.148
+!MESSAGE [Info] Document is null for editor: ReservoirReposiory.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.148
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Repository/ReservoirReposiory.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.163
+!MESSAGE [Info] Document is null for editor: MesureNiveauRepository.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.163
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Repository/MesureNiveauRepository.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.184
+!MESSAGE [Info] Document is null for editor: ConfigServerApplication.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.184
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/Config_Server/src/main/java/com/example/demo/ConfigServerApplication.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.195
+!MESSAGE [Info] Document is null for editor: application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.195
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/Config_Server/src/main/resources/application.properties
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.206
+!MESSAGE [Info] Document is null for editor: ReservoirService.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.206
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/Service/ReservoirService.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.246
+!MESSAGE [Info] Document is null for editor: ReservoirDto.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-11 14:34:07.246
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///D:/education/SpringProject/ReservoirsService/src/main/java/com/example/demo/dto/ReservoirDto.java
