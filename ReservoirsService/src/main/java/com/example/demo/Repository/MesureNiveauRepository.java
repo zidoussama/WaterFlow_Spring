@@ -19,6 +19,6 @@ public interface MesureNiveauRepository extends JpaRepository<MesureNiveau, Long
     // Paginated version, useful when a reservoir has thousands of measures
     Page<MesureNiveau> findByReservoirId(Long reservoirId, Pageable pageable);
 
-    long countByReservoirId(Long reservoirId);
+    Long countByReservoirId(Long reservoirId);
 
 }

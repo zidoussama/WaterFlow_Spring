@@ -1,18 +1,66 @@
 package com.example.demo.Service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.example.demo.Models.Reservoir;
+import com.example.demo.Models.StatutReservoir;
+import com.example.demo.Repository.ReservoirReposiory;
+import com.example.demo.dto.ReservoirDto;
 
 @Service
 public class ReservoirService {
 
 	@Autowired
-	private ReservoirService reservoirService;
+	private  ReservoirReposiory reservoirrepository;
 	
 	
-	
-	
-	
-	
-	
+	public Reservoir getReservoirById(Long id) {
+		return reservoirrepository.findById(id).get();
+		
+	}
+	public ResponseEntity<String>addReservoir(Reservoir reservoir) {
+		reservoirrepository.save(reservoir);
+		return ResponseEntity.ok("Reservoir added successfully");
+	}
+	public ResponseEntity<String> updateReservoir(Long id, Reservoir reservoirDto) {
+		reservoirrepository.findById(id).ifPresentOrElse(p -> {
+			
+			p.setNom(reservoirDto.getNom());
+			p.setLocalisation(reservoirDto.getLocalisation());
+			p.setCapacite(reservoirDto.getCapacite());
+			p.setNiveauActuel(reservoirDto.getNiveauActuel());
+			p.setStatut(reservoirDto.getStatut());
+			reservoirrepository.save(p);
+		}, 
+				()->{
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found");
+			}
+		);
+		return ResponseEntity.ok("Reservoir updated successfully");
+	}
+	public ResponseEntity<String> deleteReservoir(Long id) {
+		reservoirrepository.findById(id).ifPresentOrElse(p -> {
+			reservoirrepository.delete(p);
+		}, 
+				()->{
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found");
+			}
+		);
+		return ResponseEntity.ok("Reservoir deleted successfully");
+	}
+	public Reservoir getReservoirByNom(String nom) {
+		return  reservoirrepository.findByNom(nom).get();
+	}
+	public List<Reservoir> getReservoirByStatut(StatutReservoir statut) {
+		return  reservoirrepository.findByStatut(statut);
+	}
+	public List<Reservoir> GetAllReservoire(){
+		return reservoirrepository.findAll();
+	}
 }

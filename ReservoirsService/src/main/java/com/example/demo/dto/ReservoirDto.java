@@ -30,16 +30,15 @@ public record ReservoirDto(
 	    }
 
 	    // DTO -> Entity
-	    public Reservoir toEntity() {
+	    public static Reservoir toEntity(ReservoirDto dto) {
 	        Reservoir reservoir = new Reservoir();
 
-	        reservoir.setId(this.id);
-	        reservoir.setNom(this.nom);
-	        reservoir.setLocalisation(this.localisation);
-	        reservoir.setCapacite(this.capacite);
-	        reservoir.setNiveauActuel(this.niveauActuel);
-	        reservoir.setStatut(this.statut);
-	        reservoir.setMesuresNiveau(this.mesuresNiveau);
+	        reservoir.setId(dto.id);
+	        reservoir.setNom(dto.nom);
+	        reservoir.setLocalisation(dto.localisation);
+	        reservoir.setCapacite(dto.capacite);
+	        reservoir.setNiveauActuel(dto.niveauActuel);
+	        reservoir.setStatut(dto.statut);
 
 	        return reservoir;
 	    }
