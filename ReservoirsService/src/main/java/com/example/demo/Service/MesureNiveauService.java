@@ -25,14 +25,14 @@ public class MesureNiveauService {
 	
 	
 	
-	public List<MesureNiveauDto>getAll(){
-		return MesureNiveauDto.toDtoList(MnRepo.findAll());
+	public List<MesureNiveau>getAll(){
+		return MnRepo.findAll();
 	}
-	public MesureNiveauDto GetMesure(Long id) {
-		return MesureNiveauDto.toDto(MnRepo.findById(id).get());
+	public MesureNiveau GetMesure(Long id) {
+		return MnRepo.findById(id).get();
 	}
-	public ResponseEntity<String>Add(MesureNiveauDto m ){
-		MnRepo.save(m.toEntity());
+	public ResponseEntity<String>Add(MesureNiveau m ){
+		MnRepo.save(m);
 		return ResponseEntity.ok("Mesure saved.");
 	}
 	public ResponseEntity<String>deleteMesure(Long id){
@@ -53,18 +53,18 @@ public class MesureNiveauService {
 	public Page<MesureNiveau> getByReservoir(Long id, Pageable page) {
 		return MnRepo.findByReservoirId(id, page);
 	}
-	public List<MesureNiveauDto>getByDate(Long id,LocalDateTime from,LocalDateTime to){
-		return MesureNiveauDto.toDtoList(MnRepo.findByReservoirIdAndDateMesureBetweenOrderByDateMesureDesc(id, from, to));
+	public List<MesureNiveau>getByDate(Long id,LocalDateTime from,LocalDateTime to){
+		return MnRepo.findByReservoirIdAndDateMesureBetweenOrderByDateMesureDesc(id, from, to);
 	}
 	public ResponseEntity<String>create(MesureNiveau m) {
 		MnRepo.save(m);
 		return ResponseEntity.ok("saved");
 	}
-	public ResponseEntity<String>upadate(Long id,MesureNiveauDto MesureNiveauDto){
+	public ResponseEntity<String>upadate(Long id,MesureNiveauDto MesureNiveau){
 		MnRepo.findById(id).ifPresentOrElse(p->{
-			p.setDateMesure(MesureNiveauDto.dateMesure());
-			p.setVolume(MesureNiveauDto.volume());
-			p.setReservoir(MesureNiveauDto.reservoirId());
+			p.setDateMesure(MesureNiveau.dateMesure());
+			p.setVolume(MesureNiveau.volume());
+			p.setReservoir(MesureNiveau.reservoirId());
 			MnRepo.save(p);
 		},
 				()->{

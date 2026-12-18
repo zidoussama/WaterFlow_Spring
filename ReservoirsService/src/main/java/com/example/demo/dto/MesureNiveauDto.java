@@ -13,11 +13,11 @@ public record MesureNiveauDto (
 	Reservoir reservoirId,
 	LocalDateTime dateMesure){
 	
-	public MesureNiveau toEntity() {
+	public static MesureNiveau toEntity(MesureNiveauDto dto) {
 		MesureNiveau m = new MesureNiveau();
-		m.setId(this.id);
-		m.setVolume(this.volume);
-		m.setDateMesure(this.dateMesure);
+		m.setId(dto.id);
+		m.setVolume(dto.volume);
+		m.setDateMesure(dto.dateMesure);
 		return m;
 	}
 	

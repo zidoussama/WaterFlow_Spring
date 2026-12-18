@@ -1,1 +1,46 @@
-/.metadata/
+# Maven build
+**/target/
+**/build/
+
+# Java compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE - Eclipse / Spring Tool Suite
+.metadata/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+**/.springBeans
+**/.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Java logs
+*.log
+logs/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
