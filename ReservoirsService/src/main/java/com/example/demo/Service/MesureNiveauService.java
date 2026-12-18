@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 import com.example.demo.Models.MesureNiveau;
+import com.example.demo.Models.Reservoir;
 import com.example.demo.Repository.MesureNiveauRepository;
 import com.example.demo.Repository.ReservoirReposiory;
 import com.example.demo.dto.MesureNiveauDto;
@@ -29,11 +30,19 @@ public class MesureNiveauService {
 		return MnRepo.findAll();
 	}
 	public MesureNiveau GetMesure(Long id) {
-		return MnRepo.findById(id).get();
+		return MnRepo.findById(id).orElseThrow(() ->
+				new ResponseStatusException(HttpStatus.NOT_FOUND, "Mesure not found"));
 	}
-	public ResponseEntity<String>Add(MesureNiveau m ){
-		MnRepo.save(m);
-		return ResponseEntity.ok("Mesure saved.");
+	public ResponseEntity<String> add(MesureNiveauDto dto) {
+		if (dto.reservoirId() == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "reservoirId is required");
+		}
+	    Reservoir reservoir = rv.findById(dto.reservoirId())
+	    		.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Reservoir not found"));
+	    MesureNiveau mesure = MesureNiveauDto.toEntity(dto);
+	    mesure.setReservoir(reservoir);
+	    MnRepo.save(mesure);
+	    return ResponseEntity.ok("Mesure saved.");
 	}
 	public ResponseEntity<String>deleteMesure(Long id){
 		MnRepo.findById(id).ifPresentOrElse(c->{
@@ -51,26 +60,42 @@ public class MesureNiveauService {
 		return MnRepo.countByReservoirId(id);
 	}
 	public Page<MesureNiveau> getByReservoir(Long id, Pageable page) {
+		rv.findById(id).orElseThrow(() ->
+				new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found"));
 		return MnRepo.findByReservoirId(id, page);
 	}
 	public List<MesureNiveau>getByDate(Long id,LocalDateTime from,LocalDateTime to){
+		rv.findById(id).orElseThrow(() ->
+				new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found"));
 		return MnRepo.findByReservoirIdAndDateMesureBetweenOrderByDateMesureDesc(id, from, to);
 	}
 	public ResponseEntity<String>create(MesureNiveau m) {
 		MnRepo.save(m);
 		return ResponseEntity.ok("saved");
 	}
-	public ResponseEntity<String>upadate(Long id,MesureNiveauDto MesureNiveau){
-		MnRepo.findById(id).ifPresentOrElse(p->{
-			p.setDateMesure(MesureNiveau.dateMesure());
-			p.setVolume(MesureNiveau.volume());
-			p.setReservoir(MesureNiveau.reservoirId());
-			MnRepo.save(p);
-		},
-				()->{
-				throw new ResponseStatusException(HttpStatus.NOT_FOUND,"messure not found");
-				}
-			);
-		return ResponseEntity.ok("updated");
+	public ResponseEntity<String> update(Long id, MesureNiveau mesureNiveau) {
+
+	    MesureNiveau p = MnRepo.findById(id)
+	        .orElseThrow(() ->
+	            new ResponseStatusException(
+	                HttpStatus.NOT_FOUND, "Measurement not found"
+	            )
+	        );
+
+	    p.setDateMesure(mesureNiveau.getDateMesure());
+	    p.setVolume(mesureNiveau.getVolume());
+
+	    p.setReservoir(
+	        rv.findById(mesureNiveau.getReservoir().getId())
+	            .orElseThrow(() ->
+	                new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND, "Reservoir not found"
+	                )
+	            )
+	    );
+
+	    MnRepo.save(p);
+
+	    return ResponseEntity.ok("Updated");
 	}
 }

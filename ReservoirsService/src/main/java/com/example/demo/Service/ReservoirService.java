@@ -21,8 +21,8 @@ public class ReservoirService {
 	
 	
 	public Reservoir getReservoirById(Long id) {
-		return reservoirrepository.findById(id).get();
-		
+		return reservoirrepository.findById(id).orElseThrow(() ->
+				new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found"));
 	}
 	public ResponseEntity<String>addReservoir(Reservoir reservoir) {
 		reservoirrepository.save(reservoir);
@@ -55,7 +55,8 @@ public class ReservoirService {
 		return ResponseEntity.ok("Reservoir deleted successfully");
 	}
 	public Reservoir getReservoirByNom(String nom) {
-		return  reservoirrepository.findByNom(nom).get();
+		return reservoirrepository.findByNom(nom).orElseThrow(() ->
+				new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found"));
 	}
 	public List<Reservoir> getReservoirByStatut(StatutReservoir statut) {
 		return  reservoirrepository.findByStatut(statut);

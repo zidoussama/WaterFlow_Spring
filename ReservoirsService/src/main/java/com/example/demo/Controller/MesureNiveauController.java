@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.data.domain.Page;
+import org.springframework.web.server.ResponseStatusException;
 import com.example.demo.Models.MesureNiveau;
 import com.example.demo.Service.MesureNiveauService;
 import com.example.demo.dto.MesureNiveauDto;
@@ -35,7 +37,7 @@ public class MesureNiveauController {
 		return MesureNiveauDto.toDtoList(ms.getAll());
 	}
 	@GetMapping("/getByReservoir/{id}")
-	public Page<MesureNiveau>GetByReservoir(@PathVariable Long id,@PathVariable Pageable page){
+	public Page<MesureNiveau>GetByReservoir(@PathVariable Long id, Pageable page){
 		return ms.getByReservoir(id, page);
 	}
 	@GetMapping("/getByDate/{id}/{from}/{to}")
@@ -51,8 +53,8 @@ public class MesureNiveauController {
 		return MesureNiveauDto.toDto(ms.GetMesure(id));
 	}
 	@PostMapping("/create")
-	public ResponseEntity<String> create(MesureNiveauDto m) {
-		return ms.Add(MesureNiveauDto.toEntity(m));
+	public ResponseEntity<String> create(@Valid @RequestBody MesureNiveauDto m) {
+		return ms.add(m);
 	}
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> delete(@PathVariable Long id) {
@@ -60,6 +62,6 @@ public class MesureNiveauController {
 	}
 	@PutMapping("/update/{id}")
 	public ResponseEntity<String> update(@Valid @PathVariable Long id, @RequestBody MesureNiveauDto m) {
-		return ms.create(MesureNiveauDto.toEntity(m));
+		return ms.update(id,MesureNiveauDto.toEntity(m));
 	}
 }

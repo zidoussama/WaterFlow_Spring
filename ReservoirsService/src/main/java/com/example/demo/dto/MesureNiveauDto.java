@@ -6,18 +6,22 @@ import java.util.List;
 import com.example.demo.Models.MesureNiveau;
 import com.example.demo.Models.Reservoir;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
 
 public record MesureNiveauDto (	
 	Long id,
-	Double volume,
-	Reservoir reservoirId,
-	LocalDateTime dateMesure){
+	@NotNull @DecimalMin("0.0") Double volume,
+	@NotNull Long reservoirId,
+	@NotNull LocalDateTime dateMesure){
 	
 	public static MesureNiveau toEntity(MesureNiveauDto dto) {
 		MesureNiveau m = new MesureNiveau();
-		m.setId(dto.id);
 		m.setVolume(dto.volume);
 		m.setDateMesure(dto.dateMesure);
+		Reservoir reservoir = new Reservoir();
+		reservoir.setId(dto.reservoirId);
+		m.setReservoir(reservoir);
 		return m;
 	}
 	
@@ -25,7 +29,7 @@ public record MesureNiveauDto (
 		  return new MesureNiveauDto(
 				  m.getId(),
 				  m.getVolume(),
-				  m.getReservoir(),
+				  m.getReservoir() == null ? null : m.getReservoir().getId(),
 				  m.getDateMesure()
 				  );
 	}
