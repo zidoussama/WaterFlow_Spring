@@ -2,6 +2,7 @@ package com.example.demo.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,15 +10,22 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.demo.Dto.Reservoir;
 import com.example.demo.Models.PlanDistribution;
+import com.example.demo.Models.Region;
 import com.example.demo.Repository.PlanDistributionRepository;
+import com.example.demo.Repository.RegionRepository;
+import com.example.demo.feign.ReservoirFeign;
 
 @Service
 public class PlanDistributionService {
 
 	@Autowired
 	private PlanDistributionRepository planDistributionRepository;
-
+	@Autowired
+	private RegionRepository regionRepository;
+	@Autowired
+	private ReservoirFeign reservoirFeign;
 	
 	public List<PlanDistribution> getPlanDistributionByRegionId(Long regionId) {
 		return planDistributionRepository.findByRegionId(regionId);
@@ -29,6 +37,28 @@ public class PlanDistributionService {
 		return planDistributionRepository.findBydatePlanifiee(datePlanifiee);
 	}
 	public ResponseEntity<String> savePlanDistribution(PlanDistribution planDistribution) {
+		 Region region = regionRepository.findById(planDistribution.getRegion().getId())
+		            .orElseThrow(() ->
+		                new ResponseStatusException(HttpStatus.NOT_FOUND,"Region not found"));
+		 Reservoir reservoir = reservoirFeign.getReservoirById(planDistribution.getReservoirId());
+		 if (reservoir == null) {
+			 throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Reservoir not found");
+		 }
+		 if ("CRITIQUE".equals(reservoir.getStatut())) {
+	         throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Reservoir is in critical status");
+	     }
+		 
+		 Double allocated =planDistributionRepository
+			        .findByReservoirId(planDistribution.getReservoirId())
+			        .stream()
+			        .mapToDouble(PlanDistribution::getVolumeAttribue)
+			        .sum();
+		 
+		 Double available =reservoir.getNiveauActuel() - allocated;
+	        if (planDistribution.getVolumeAttribue() == null || planDistribution.getVolumeAttribue() <= 0 || available < 0 || planDistribution.getVolumeAttribue() > available) {
+	            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Insufficient available water");
+	        }
+
 		planDistributionRepository.save(planDistribution);
 		return ResponseEntity.ok("PlanDistribution saved successfully");
 	}

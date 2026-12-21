@@ -1,6 +1,7 @@
 # Maven build
 **/target/
 **/build/
+/logging-service/
 
 # Java compiled files
 *.class

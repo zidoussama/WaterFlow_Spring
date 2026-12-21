@@ -30,6 +30,7 @@ public class PlanDistribution {
 	@NotNull(message = "La date planifiée ne peut pas être nulle")
 	private LocalDateTime datePlanifiee;
 	
-	@Transient
+	@Column(nullable = false)
+	@NotNull(message = "La date de distribution ne peut pas être nulle")
 	private Long reservoirId;
 }
