@@ -2,6 +2,9 @@ package com.example.demo.Models;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
+
+import java.util.List;
+
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -21,5 +24,6 @@ public class Region {
 	@Min(value = 0)
 	private Double besoinEau;
 	
-	
+	@OneToMany(mappedBy = "region", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<PlanDistribution> planDistributions;
 }
