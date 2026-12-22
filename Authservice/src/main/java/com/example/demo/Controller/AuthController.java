@@ -1,45 +1,47 @@
 package com.example.demo.Controller;
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.example.demo.Service.KeycloakLoginService;
+import com.example.demo.Service.KeycloakUserService;
+import com.example.demo.dto.KeycloakToken;
+import com.example.demo.dto.Register;
 
-import com.example.demo.Service.AuthAuditService;
-import com.example.demo.dto.CurrentUserResponse;
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/auth")
-
 public class AuthController {
+
 	@Autowired
-	private AuthAuditService auditService;
-	
+	private KeycloakLoginService keycloakLoginService;
+	@Autowired
+	private KeycloakUserService userService;
+
 	@GetMapping("/public/status")
-	 public ResponseEntity<String> status() {
-	 return ResponseEntity.ok("AuthService is running");
-	 }
-	@GetMapping("/me")
-	 public CurrentUserResponse me(Authentication authentication) {
-		OidcUser user = (OidcUser) authentication.getPrincipal();
-		List<String> authorities = authentication.getAuthorities().stream()
-				.map(GrantedAuthority::getAuthority)
-				.toList();
-		auditService.record("PROFILE_ACCESSED",
-				user.getPreferredUsername(),
-				user.getSubject()
-				);
-	 return new CurrentUserResponse(
-			 user.getSubject(),
-			 user.getPreferredUsername(),
-			 user.getEmail(),
-			 user.getGivenName(),
-			 user.getFamilyName(),
-			 authorities
-			 );
+	public ResponseEntity<String> status() {
+		return ResponseEntity.ok("AuthService is running");
+	}
+	
+	 @PostMapping("/register")
+	 public ResponseEntity<String> register(@Valid @RequestBody Register request) {
+		 userService.register(request).getBody();
+		 return ResponseEntity.ok("Account created. Complete email verification before sign-in.");
 	 }
 
+	@PostMapping("/login")
+	public KeycloakToken login( @RequestBody String email, @RequestBody String password) {
+		return keycloakLoginService.login(email, password);
+	}
 
+	@PostMapping("/logout")
+	public ResponseEntity<String> logout(@RequestBody String refreshToken ) {
+		keycloakLoginService.logout(refreshToken);
+		return ResponseEntity.ok("Logged out.");
+	}
 }

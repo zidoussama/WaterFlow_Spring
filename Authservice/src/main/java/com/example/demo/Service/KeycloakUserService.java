@@ -15,7 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.example.demo.dto.RegisterRequest;
+import com.example.demo.dto.Register;
 import com.example.demo.dto.UserSummary;
 
 @Service
@@ -32,7 +32,7 @@ public class KeycloakUserService {
         this.realm = realm;
     }
 
-    public ResponseEntity<String> register(RegisterRequest request) {
+    public ResponseEntity<String> register(Register request) {
 		// 1. Create user representation
         UserRepresentation user = new UserRepresentation();
 

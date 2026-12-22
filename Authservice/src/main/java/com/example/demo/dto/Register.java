@@ -3,7 +3,7 @@ package com.example.demo.dto;
 
 import jakarta.validation.constraints.*;
 
-public record RegisterRequest(
+public record Register(
 
     @NotBlank
     @Size(max = 80)

@@ -19,9 +19,16 @@ public class SecurityConfig {
 
 	@Bean
 	 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.authorizeHttpRequests(auth -> auth.requestMatchers(
+		http.csrf(csrf -> csrf.ignoringRequestMatchers(
+				"/api/auth/login",
+				"/api/auth/logout",
+				"/api/auth/register"
+				))
+		.authorizeHttpRequests(auth -> auth.requestMatchers(
 				"/api/auth/public/**",
 				"/api/auth/register",
+				"/api/auth/login",
+				"/api/auth/logout",
 				"/actuator/health",
 				"/swagger-ui.html",
 				"/swagger-ui/**",
@@ -29,6 +36,7 @@ public class SecurityConfig {
 				).permitAll()
 				.anyRequest().authenticated()
 				)
+		.oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}))
 		.oauth2Login(oauth -> oauth.defaultSuccessUrl("/api/auth/me", false))
 		.logout(logout -> logout.logoutUrl("/logout")
 				.logoutSuccessUrl("/")
