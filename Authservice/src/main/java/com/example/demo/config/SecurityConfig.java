@@ -1,0 +1,66 @@
+package com.example.demo.config;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+	@Bean
+	 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+		http.authorizeHttpRequests(auth -> auth.requestMatchers(
+				"/api/auth/public/**",
+				"/api/auth/register",
+				"/actuator/health",
+				"/swagger-ui.html",
+				"/swagger-ui/**",
+				"/v3/api-docs/**"
+				).permitAll()
+				.anyRequest().authenticated()
+				)
+		.oauth2Login(oauth -> oauth.defaultSuccessUrl("/api/auth/me", false))
+		.logout(logout -> logout.logoutUrl("/logout")
+				.logoutSuccessUrl("/")
+				.invalidateHttpSession(true)
+				.clearAuthentication(true)
+				.deleteCookies("JSESSIONID")
+	 );
+	 // CSRF remains enabled for session-based browser authentication.
+	 return http.build();
+	    }
+	
+	@Bean
+		public GrantedAuthoritiesMapper userAuthoritiesMapper() {
+		return authorities -> {Set<GrantedAuthority> mapped = new HashSet<>(authorities);
+			authorities.stream()
+				.filter(OidcUserAuthority.class::isInstance)
+				.map(OidcUserAuthority.class::cast)
+				.forEach(oidc -> {
+					Object realmAccess = oidc.getAttributes().get("realm_access");
+					if (realmAccess instanceof java.util.Map<?, ?> realmMap) {
+						Object roles = realmMap.get("roles");
+						if (roles instanceof java.util.Collection<?> roleList) {
+							roleList.stream()
+							.filter(String.class::isInstance)
+							.map(String.class::cast)
+							.map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+							.forEach(mapped::add);
+						}
+					}
+				});
+			return mapped;
+		};
+	 }
+	
+}

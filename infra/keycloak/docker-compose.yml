@@ -1,0 +1,26 @@
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    container_name: keycloak
+    restart: unless-stopped
+
+    command: start-dev
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+
+      KC_DB: mysql
+      KC_DB_URL: jdbc:mysql://host.docker.internal:3306/keycloak?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+      KC_DB_USERNAME: root
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME: http://localhost:8081
+
+    ports:
+      - "8081:8080"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
