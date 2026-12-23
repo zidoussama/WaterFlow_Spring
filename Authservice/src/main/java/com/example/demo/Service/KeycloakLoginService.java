@@ -53,11 +53,20 @@ public class KeycloakLoginService {
 
 	public void logout(String refreshToken) {
 		if (refreshToken == null || refreshToken.isBlank()) {
-			return;
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Refresh token is required.");
 		}
-		keycloakLoginFeign.logout(realm, Map.of(
-				"client_id", loginClientId,
-				"client_secret", loginClientSecret,
-				"refresh_token", refreshToken));
+		try {
+			keycloakLoginFeign.logout(realm, Map.of(
+					"client_id", loginClientId,
+					"client_secret", loginClientSecret,
+					"refresh_token", refreshToken));
+		} catch (FeignException ex) {
+			if (ex.status() >= 500) {
+				throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+						"Identity provider is unavailable.");
+			}
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid or expired refresh token.");
+		}
 	}
 }

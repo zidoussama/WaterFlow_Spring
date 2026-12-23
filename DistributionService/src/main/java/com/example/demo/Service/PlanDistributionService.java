@@ -34,10 +34,14 @@ public class PlanDistributionService {
 		return planDistributionRepository.findByReservoirId(reservoirId);
 	}
 	public PlanDistribution getPlanDistributionByDatePlanifiee(LocalDateTime datePlanifiee) {
-		return planDistributionRepository.findBydatePlanifiee(datePlanifiee);
+		return planDistributionRepository.findBydatePlanifiee(datePlanifiee).orElseThrow(
+				() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+						"PlanDistribution not found"));
+		
+		
 	}
 	public ResponseEntity<String> savePlanDistribution(PlanDistribution planDistribution) {
-		 Region region = regionRepository.findById(planDistribution.getRegion().getId())
+		 regionRepository.findById(planDistribution.getRegion().getId())
 		            .orElseThrow(() ->
 		                new ResponseStatusException(HttpStatus.NOT_FOUND,"Region not found"));
 		 Reservoir reservoir = reservoirFeign.getReservoirById(planDistribution.getReservoirId());
@@ -89,7 +93,9 @@ public class PlanDistributionService {
 		return ResponseEntity.ok("PlanDistribution updated successfully");
 	}
 	public PlanDistribution getPlanDistributionById(Long id) {
-		return planDistributionRepository.findById(id).get();
+		return planDistributionRepository.findById(id).orElseThrow(
+				() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+						"PlanDistribution not found"));
 	}
 	
 	public List<PlanDistribution> getAllPlanDistributions() {

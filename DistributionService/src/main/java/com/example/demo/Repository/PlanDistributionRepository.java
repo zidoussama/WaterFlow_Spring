@@ -2,6 +2,7 @@ package com.example.demo.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -13,6 +14,6 @@ public interface PlanDistributionRepository extends JpaRepository<PlanDistributi
 	List<PlanDistribution> findByRegionId(Long regionId);
 	List<PlanDistribution> findByReservoirId(Long reservoirId);
 	
-	PlanDistribution findBydatePlanifiee(LocalDateTime datePlanifiee);
+	Optional<PlanDistribution> findBydatePlanifiee(LocalDateTime datePlanifiee);
 	List<PlanDistribution> findByRegionIdAndReservoirId(Long regionId, Long reservoirId);
 }

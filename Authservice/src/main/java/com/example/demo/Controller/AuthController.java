@@ -11,6 +11,7 @@ import com.example.demo.Service.KeycloakLoginService;
 import com.example.demo.Service.KeycloakUserService;
 import com.example.demo.dto.KeycloakToken;
 import com.example.demo.dto.Login;
+import com.example.demo.dto.LogoutRequest;
 import com.example.demo.dto.Register;
 
 import jakarta.validation.Valid;
@@ -40,8 +41,8 @@ public class AuthController {
 	}
 
 	@PostMapping("/logout")
-	public ResponseEntity<String> logout(@RequestBody String refreshToken ) {
-		keycloakLoginService.logout(refreshToken);
+	public ResponseEntity<String> logout(@Valid @RequestBody LogoutRequest request) {
+		keycloakLoginService.logout(request.refreshToken());
 		return ResponseEntity.ok("Logged out.");
 	}
 }
