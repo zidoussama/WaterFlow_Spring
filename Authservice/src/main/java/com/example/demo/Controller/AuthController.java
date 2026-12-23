@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.demo.Service.KeycloakLoginService;
 import com.example.demo.Service.KeycloakUserService;
 import com.example.demo.dto.KeycloakToken;
+import com.example.demo.dto.Login;
 import com.example.demo.dto.Register;
 
 import jakarta.validation.Valid;
@@ -30,13 +31,12 @@ public class AuthController {
 	
 	 @PostMapping("/register")
 	 public ResponseEntity<String> register(@Valid @RequestBody Register request) {
-		 userService.register(request).getBody();
-		 return ResponseEntity.ok("Account created. Complete email verification before sign-in.");
+		 return userService.register(request);
 	 }
 
 	@PostMapping("/login")
-	public KeycloakToken login( @RequestBody String email, @RequestBody String password) {
-		return keycloakLoginService.login(email, password);
+	public KeycloakToken login( @RequestBody Login request) {
+		return keycloakLoginService.login(request.email(), request.password());
 	}
 
 	@PostMapping("/logout")

@@ -1,10 +1,11 @@
 package com.example.demo.Service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.Map;
 
 import com.example.demo.dto.KeycloakToken;
 import com.example.demo.feign.KeycloakLoginFeign;
@@ -19,22 +20,32 @@ public class KeycloakLoginService {
 	@Value("${keycloak.realm}")
 	private String realm;
 
-	@Value("${keycloak.login-client-id}")
+	@Value("${keycloak.server-url}")
+	private String serverUrl;
+
+	@Value("${spring.security.oauth2.client.registration.keycloak.client-id}")
 	private String loginClientId;
 
-	@Value("${keycloak.login-client-secret}")
+	@Value("${spring.security.oauth2.client.registration.keycloak.client-secret}")
 	private String loginClientSecret;
 
 	public KeycloakToken login(String username, String password) {
 		try {
-			return keycloakLoginFeign.login(realm,"password",loginClientId,loginClientSecret,username,password);
-		} catch (FeignException.BadRequest | FeignException.Unauthorized ex) {
-			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid username or password.");
+				return keycloakLoginFeign.login(realm, Map.of(
+						"grant_type", "password",
+						"client_id", loginClientId,
+						"client_secret", loginClientSecret,
+						"username", username,
+						"password", password));
 		} catch (FeignException.TooManyRequests ex) {
-			throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Too many login attempts.");
+				throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+						"Too many login attempts.");
 		} catch (FeignException ex) {
-			if (ex.status() >= 500) {
-				throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,"Identity provider is unavailable.");
+				System.err.println("Keycloak login rejected request: "
+						+ ex.status() + " " + ex.contentUTF8());
+				if (ex.status() >= 500) {
+				throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+						"Identity provider is unavailable.");
 			}
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid username or password.");
 		}
@@ -44,6 +55,9 @@ public class KeycloakLoginService {
 		if (refreshToken == null || refreshToken.isBlank()) {
 			return;
 		}
-		keycloakLoginFeign.logout(realm,loginClientId,loginClientSecret,refreshToken);
+		keycloakLoginFeign.logout(realm, Map.of(
+				"client_id", loginClientId,
+				"client_secret", loginClientSecret,
+				"refresh_token", refreshToken));
 	}
 }

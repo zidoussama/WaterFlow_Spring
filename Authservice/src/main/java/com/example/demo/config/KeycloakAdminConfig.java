@@ -14,11 +14,25 @@ public class KeycloakAdminConfig {
 		public Keycloak keycloakAdminClient(
 				@Value("${keycloak.server-url}") String serverUrl,
 				@Value("${keycloak.realm}") String realm,
+					@Value("${keycloak.admin-realm:master}") String adminRealm,
 				@Value("${keycloak.client-id}") String clientId,
-				@Value("${keycloak.client-secret}") String clientSecret) {
+					@Value("${keycloak.client-secret}") String clientSecret,
+					@Value("${KEYCLOAK_ADMIN:}") String adminUsername,
+					@Value("${KEYCLOAK_ADMIN_PASSWORD:}") String adminPassword) {
+			if (adminUsername != null && !adminUsername.isBlank()
+					&& adminPassword != null && !adminPassword.isBlank()) {
+				return KeycloakBuilder.builder()
+						.serverUrl(serverUrl)
+						.realm(adminRealm)
+						.clientId("admin-cli")
+						.username(adminUsername)
+						.password(adminPassword)
+						.grantType(OAuth2Constants.PASSWORD)
+						.build();
+			}
 		return KeycloakBuilder.builder()
 				.serverUrl(serverUrl)
-				.realm(realm)
+					.realm(adminRealm)
 				.clientId(clientId)
 				.clientSecret(clientSecret)
 				.grantType(OAuth2Constants.CLIENT_CREDENTIALS)

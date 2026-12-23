@@ -18,8 +18,6 @@ import jakarta.validation.Valid;
 @FeignClient(name = "ReservoirsService")
 public interface ReservoirFeign {
 
-	
-
 	@GetMapping("/api/reservoirs/{id}")
 	public Reservoir getReservoirById(@Valid @PathVariable Long id);
 	

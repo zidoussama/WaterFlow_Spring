@@ -46,7 +46,7 @@ public class KeycloakUserService {
         CredentialRepresentation password = new CredentialRepresentation();
         password.setType(CredentialRepresentation.PASSWORD);
         password.setValue(request.password());
-        password.setTemporary(true);
+        password.setTemporary(false);
         user.setCredentials(List.of(password));
 
         // 3. Create user in Keycloak

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,7 +28,7 @@ public class RegionController {
 	public List<RegionDto> getAllRegions() {
 		return RegionDto.toDtoList(regionservice.getallRegion());
 	}
-	@GetMapping("/getById/{id}")
+	@GetMapping("/getByRegionId/{id}")
 	public RegionDto getRegionById(@PathVariable Long id) {
 		return RegionDto.toDto(regionservice.getRegionById(id));
 	}
@@ -35,15 +36,18 @@ public class RegionController {
 	public RegionDto getRegionByNom(@Valid @PathVariable String nom) {
 		return RegionDto.toDto(regionservice.getRegionByNom(nom));
 	}
+	@GetMapping("/getBySuperficieAgricole/{superficieAgricole}")
 	public RegionDto getRegionBySuperficieAgricole(@Valid @PathVariable Double superficieAgricole) {
 		return RegionDto.toDto(regionservice.getRegionBySuperficieAgricole(superficieAgricole));
 	}
 	@PostMapping("/create")
-	public ResponseEntity<String> createRegion(@Valid RegionDto regionDto) {
+	public ResponseEntity<String> createRegion(@Valid @RequestBody RegionDto regionDto) {
 		return regionservice.saveRegion(RegionDto.toEntity(regionDto));
 	}
 	@PutMapping("/update/{id}")
-	public ResponseEntity<String> updateRegion(@PathVariable Long id, @Valid RegionDto regionDto) {
+	public ResponseEntity<String> updateRegion(
+			@PathVariable Long id,
+			@Valid @RequestBody RegionDto regionDto) {
 		return regionservice.updateRegion(id, RegionDto.toEntity(regionDto));
 	}
 	@DeleteMapping("/delete/{id}")

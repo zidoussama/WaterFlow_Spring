@@ -18,7 +18,7 @@ public class RegionService {
 	
 	
 	public Region getRegionByNom(String nom) {
-		return regionRepository.findByNom(nom);
+		return regionRepository.findByNom(nom).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Region not found"));
 	}
 	public Region getRegionBySuperficieAgricole(Double superficieAgricole) {
 		return regionRepository.findBysuperficieAgricole(superficieAgricole);
@@ -28,7 +28,7 @@ public class RegionService {
 		return ResponseEntity.ok("Region saved successfully");
 	}
 	public Region getRegionById(Long id) {
-		return regionRepository.findById(id).orElse(null);
+		return 	regionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Region not found"));
 	}
 	public List<Region> getallRegion() {
 		return regionRepository.findAll();
