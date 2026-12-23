@@ -12,11 +12,9 @@ import com.example.demo.Service.KeycloakUserService;
 @PreAuthorize("hasAuthority('ROLE_admin')")
 public class AdminUserController {
 	
-	private final KeycloakUserService userService;
+	@Autowired
+	private KeycloakUserService userService;
 	
-	public AdminUserController(KeycloakUserService userService) {
-		this.userService = userService;
-	}
 	
 	@GetMapping
 	public List<UserSummary> findAll() {

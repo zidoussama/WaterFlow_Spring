@@ -2,6 +2,7 @@ package com.example.demo.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -26,30 +27,16 @@ public class KeycloakLoginService {
 
 	public KeycloakToken login(String username, String password) {
 		try {
-			return keycloakLoginFeign.login(
-					realm,
-					"password",
-					loginClientId,
-					loginClientSecret,
-					username,
-					password);
+			return keycloakLoginFeign.login(realm,"password",loginClientId,loginClientSecret,username,password);
 		} catch (FeignException.BadRequest | FeignException.Unauthorized ex) {
-			throw new ResponseStatusException(
-					org.springframework.http.HttpStatus.UNAUTHORIZED,
-					"Invalid username or password.");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid username or password.");
 		} catch (FeignException.TooManyRequests ex) {
-			throw new ResponseStatusException(
-					org.springframework.http.HttpStatus.TOO_MANY_REQUESTS,
-					"Too many login attempts.");
+			throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Too many login attempts.");
 		} catch (FeignException ex) {
 			if (ex.status() >= 500) {
-				throw new ResponseStatusException(
-						org.springframework.http.HttpStatus.BAD_GATEWAY,
-						"Identity provider is unavailable.");
+				throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,"Identity provider is unavailable.");
 			}
-			throw new ResponseStatusException(
-					org.springframework.http.HttpStatus.UNAUTHORIZED,
-					"Invalid username or password.");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid username or password.");
 		}
 	}
 
@@ -57,15 +44,6 @@ public class KeycloakLoginService {
 		if (refreshToken == null || refreshToken.isBlank()) {
 			return;
 		}
-
-		try {
-			keycloakLoginFeign.logout(
-					realm,
-					loginClientId,
-					loginClientSecret,
-					refreshToken);
-		} catch (FeignException ex) {
-			// The local session is invalidated even if Keycloak is unavailable.
-		}
+		keycloakLoginFeign.logout(realm,loginClientId,loginClientSecret,refreshToken);
 	}
 }

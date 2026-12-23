@@ -35,22 +35,18 @@ public class KeycloakUserService {
     public ResponseEntity<String> register(Register request) {
 		// 1. Create user representation
         UserRepresentation user = new UserRepresentation();
-
         user.setUsername(request.username());
         user.setEmail(request.email());
         user.setFirstName(request.firstName());
         user.setLastName(request.lastName());
-
         user.setEnabled(true);
         user.setEmailVerified(false);
 
         // 2. Configure password
         CredentialRepresentation password = new CredentialRepresentation();
-
         password.setType(CredentialRepresentation.PASSWORD);
         password.setValue(request.password());
         password.setTemporary(true);
-
         user.setCredentials(List.of(password));
 
         // 3. Create user in Keycloak
@@ -58,45 +54,26 @@ public class KeycloakUserService {
                 .realm(realm)
                 .users()
                 .create(user)) {
-
             int status = response.getStatus();
-
             if (status == Response.Status.CONFLICT.getStatusCode()) {
-                throw new ResponseStatusException(
-                        HttpStatus.CONFLICT,
-                        "Username or email already exists."
-                );
+                throw new ResponseStatusException(HttpStatus.CONFLICT,"Username or email already exists.");
             }
-
             if (status != Response.Status.CREATED.getStatusCode()) {
-                throw new ResponseStatusException(
-                        HttpStatus.INTERNAL_SERVER_ERROR,
-                        "Keycloak could not create the user. HTTP status: " + status
-                );
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"Keycloak could not create the user. HTTP status: " + status);
             }
-
             // 4. Extract generated Keycloak user ID
             String location = response.getHeaderString("Location");
-
             if (location == null || location.isBlank()) {
-                throw new ResponseStatusException(
-                        HttpStatus.INTERNAL_SERVER_ERROR,
-                        "User created, but Keycloak did not return its ID."
-                );
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"User created, but Keycloak did not return its ID.");
             }
 
-            String userId = location.substring(
-                    location.lastIndexOf('/') + 1
-            );
+            String userId = location.substring(location.lastIndexOf('/') + 1);
 
             // 5. Return HTTP 201
-            return ResponseEntity
-                    .status(HttpStatus.CREATED)
-                    .body(userId);
+            return ResponseEntity.status(HttpStatus.CREATED).body(userId);
         }
     }
     public List<UserSummary> findAll() {
-
         return keycloak.realm(realm)
                 .users()
                 .list()
@@ -104,36 +81,23 @@ public class KeycloakUserService {
                 .map(UserSummary::toSummary)
                 .toList();
     }
-    
     public UserSummary findById(String id) {
         UserRepresentation user = keycloak.realm(realm)
                 .users()
                 .get(id)
                 .toRepresentation();
-
         return UserSummary.toSummary(user);
     }
     public ResponseEntity<String> delete(String id) {
-
         try (Response response = keycloak.realm(realm)
                 .users()
                 .delete(id)) {
-
             if (response.getStatus() == 404) {
-                throw new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "User not found."
-                );
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"User not found.");
             }
-
             if (response.getStatus() != 204) {
-                throw new ResponseStatusException(
-                        HttpStatus.INTERNAL_SERVER_ERROR,
-                        "Keycloak could not delete the user."
-                );
-            }
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"Keycloak could not delete the user.");}
         }
-
         return ResponseEntity.ok("User deleted successfully.");
     }
 
