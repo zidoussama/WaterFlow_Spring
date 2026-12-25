@@ -1,0 +1,88 @@
+<section class="regions-page">
+  <div class="page-header">
+    <div>
+      <h1>Regions</h1>
+      <p>Manage agricultural regions, water requirements, and priorities.</p>
+    </div>
+    <button class="add-button" type="button" (click)="modalOpen.set(true)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <span>Add Region</span>
+    </button>
+  </div>
+
+  <div class="filters">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+      <input type="search" placeholder="Search regions..." [value]="query()" (input)="updateQuery($event)" />
+    </label>
+
+    <label class="priority-select">
+      <select [value]="priorityFilter()" (change)="updatePriority($event)" aria-label="Filter by priority">
+        <option>All priorities</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Agricultural area</th>
+          <th>Water requirement</th>
+          <th>Allocated water</th>
+          <th>Remaining requirement</th>
+          <th>Priority</th>
+          <th class="actions-heading">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (region of filteredRegions; track region.name) {
+          <tr>
+            <td class="region-name">{{ region.name }}</td>
+            <td>{{ region.area }}</td>
+            <td>{{ region.requirement }}</td>
+            <td>{{ region.allocated }}</td>
+            <td>{{ region.remaining }}</td>
+            <td>
+              <span class="priority" [class.high]="region.priority === 'High'" [class.low]="region.priority === 'Low'">
+                <i></i>{{ region.priority }}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" aria-label="Edit region">✎</button>
+                <button type="button" aria-label="Delete region">♲</button>
+              </div>
+            </td>
+          </tr>
+        }
+        @if (!filteredRegions.length) {
+          <tr><td class="empty-state" colspan="7">No regions found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (modalOpen()) {
+  <div class="modal-backdrop" (click)="modalOpen.set(false)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="region-modal-title" (click)="$event.stopPropagation()">
+      <h2 id="region-modal-title">Add Region</h2>
+      <p>Enter the agricultural region information.</p>
+      <label>Region name<input type="text" placeholder="Region name" /></label>
+      <label>Agricultural area<input type="text" placeholder="Area in hectares" /></label>
+      <label>Water requirement<input type="number" placeholder="Requirement in m³" /></label>
+      <label>Priority
+        <select><option>High</option><option>Medium</option><option>Low</option></select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="cancel" (click)="modalOpen.set(false)">Cancel</button>
+        <button type="button" class="save" (click)="modalOpen.set(false)">Add Region</button>
+      </div>
+    </div>
+  </div>
+}
