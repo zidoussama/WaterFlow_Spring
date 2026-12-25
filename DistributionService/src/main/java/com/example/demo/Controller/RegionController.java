@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.Dto.RegionDto;
+import com.example.demo.Models.Priority;
 import com.example.demo.Service.RegionService;
 
 import jakarta.validation.Valid;
@@ -27,6 +28,10 @@ public class RegionController {
 	@GetMapping("/getAll")
 	public List<RegionDto> getAllRegions() {
 		return RegionDto.toDtoList(regionservice.getallRegion());
+	}
+	@GetMapping("/getByPriority/{priority}")
+	public List<RegionDto> getRegionByPriority(@PathVariable Priority priority) {
+		return RegionDto.toDtoList(regionservice.getRegionByPriority(priority));
 	}
 	@GetMapping("/getByRegionId/{id}")
 	public RegionDto getRegionById(@PathVariable Long id) {

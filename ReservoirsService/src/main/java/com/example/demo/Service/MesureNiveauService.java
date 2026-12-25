@@ -3,6 +3,7 @@ package com.example.demo.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,9 +13,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 import com.example.demo.Models.MesureNiveau;
 import com.example.demo.Models.Reservoir;
+import com.example.demo.Models.StatutReservoir;
 import com.example.demo.Repository.MesureNiveauRepository;
 import com.example.demo.Repository.ReservoirReposiory;
 import com.example.demo.dto.MesureNiveauDto;
+import com.example.demo.dto.NiveauVarieEvent;
 
 @Service
 public class MesureNiveauService {
@@ -23,6 +26,8 @@ public class MesureNiveauService {
 	private MesureNiveauRepository MnRepo;
 	@Autowired
 	private ReservoirReposiory rv;
+	@Autowired
+	private RabbitTemplate rabbitTemplate;
 	
 	
 	
@@ -42,6 +47,26 @@ public class MesureNiveauService {
 	    MesureNiveau mesure = MesureNiveauDto.toEntity(dto);
 	    mesure.setReservoir(reservoir);
 	    MnRepo.save(mesure);
+	    reservoir.setNiveauActuel(mesure.getVolume());
+	    if (mesure.getVolume() < reservoir.getCapacite() * 0.2) {
+	        reservoir.setStatut(StatutReservoir.CRITIQUE);
+	    } else if (mesure.getVolume() < reservoir.getCapacite() * 0.5) {
+	        reservoir.setStatut(StatutReservoir.ALERTE);
+	    } else {
+	        reservoir.setStatut(StatutReservoir.NORMAL);
+	    }
+	    rv.save(reservoir);
+	    NiveauVarieEvent event = new NiveauVarieEvent(
+	            reservoir.getId(),
+	            reservoir.getNiveauActuel(),
+	            mesure.getVolume(),
+	            reservoir.getCapacite(),
+	            reservoir.getStatut().toString(),
+	            mesure.getDateMesure()
+	    );
+	    rabbitTemplate.convertAndSend("niveauVarieExchange", "niveau.varie", event);
+	    
+	 
 	    return ResponseEntity.ok("Mesure saved.");
 	}
 	public ResponseEntity<String>deleteMesure(Long id){

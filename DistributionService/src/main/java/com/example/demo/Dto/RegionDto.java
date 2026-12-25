@@ -2,13 +2,15 @@ package com.example.demo.Dto;
 
 import java.util.List;
 
+import com.example.demo.Models.Priority;
 import com.example.demo.Models.Region;
 
 public record RegionDto(
 	Long id,
 	String nom,
 	Double superficieAgricole,
-	Double besoinEau
+	Double besoinEau,
+	Priority priority
 ) {
 	
 	public static RegionDto toDto(Region region) {
@@ -16,7 +18,8 @@ public record RegionDto(
 				region.getId(), 
 				region.getNom(), 
 				region.getSuperficieAgricole(), 
-				region.getBesoinEau());
+				region.getBesoinEau(),
+				region.getPriority());
 	}
 	public static Region toEntity(RegionDto regionDto) {
 		Region region = new Region();
@@ -24,6 +27,7 @@ public record RegionDto(
 		region.setNom(regionDto.nom());
 		region.setSuperficieAgricole(regionDto.superficieAgricole());
 		region.setBesoinEau(regionDto.besoinEau());
+		region.setPriority(regionDto.priority());
 		return region;
 	}
 	public static List<RegionDto> toDtoList(List<Region> regions) {

@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.demo.Models.Priority;
 import com.example.demo.Models.Region;
 import com.example.demo.Repository.RegionRepository;
 
@@ -19,6 +20,10 @@ public class RegionService {
 	
 	public Region getRegionByNom(String nom) {
 		return regionRepository.findByNom(nom).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Region not found"));
+	}
+	
+	public List<Region> getRegionByPriority(Priority priority) {
+		return regionRepository.findBypriority(priority);
 	}
 	public Region getRegionBySuperficieAgricole(Double superficieAgricole) {
 		return regionRepository.findBysuperficieAgricole(superficieAgricole);

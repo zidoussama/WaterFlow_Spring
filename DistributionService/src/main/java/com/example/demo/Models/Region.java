@@ -24,6 +24,9 @@ public class Region {
 	@Min(value = 0)
 	private Double besoinEau;
 	
+	@Enumerated(EnumType.STRING)
+	private Priority priority;
+	
 	@OneToMany(mappedBy = "region", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<PlanDistribution> planDistributions;
 }

@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.example.demo.Models.Reservoir;
 import com.example.demo.Models.StatutReservoir;
+import com.example.demo.Repository.MesureNiveauRepository;
 import com.example.demo.Repository.ReservoirReposiory;
 import com.example.demo.dto.ReservoirDto;
 
