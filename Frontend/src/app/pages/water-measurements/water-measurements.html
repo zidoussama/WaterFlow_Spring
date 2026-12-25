@@ -1,0 +1,90 @@
+<section class="measurements-page">
+  <div class="page-header">
+    <div>
+      <h1>Water Measurements</h1>
+      <p>Review and record water levels across the reservoir network.</p>
+    </div>
+    <button class="add-button" type="button" (click)="modalOpen.set(true)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <span>Add Measurement</span>
+    </button>
+  </div>
+
+  <div class="filters">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+      <input type="search" placeholder="Search measurements..." [value]="query()" (input)="updateQuery($event)" />
+    </label>
+
+    <label class="reservoir-select">
+      <select [value]="reservoirFilter()" (change)="updateReservoir($event)" aria-label="Filter by reservoir">
+        @for (name of reservoirNames; track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Reservoir</th>
+          <th>Measurement date</th>
+          <th>Recorded volume</th>
+          <th>Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (measurement of pagedMeasurements; track $index) {
+          <tr>
+            <td class="reservoir-name">{{ measurement.reservoir }}</td>
+            <td>{{ measurement.date }}</td>
+            <td>{{ measurement.volume }}</td>
+            <td>{{ measurement.level }}%</td>
+          </tr>
+        }
+        @if (!pagedMeasurements.length) {
+          <tr><td class="empty-state" colspan="4">No measurements found.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <footer class="pagination">
+      <span class="range">{{ visibleRange }}</span>
+      <div class="pagination-actions">
+        <button type="button" aria-label="Previous page" [disabled]="page() === 1" (click)="setPage(page() - 1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5 5.5 5 5.5" /></svg>
+        </button>
+        @for (pageNumber of pages; track pageNumber) {
+          <button type="button" [class.current]="page() === pageNumber" (click)="setPage(pageNumber)">
+            {{ pageNumber }}
+          </button>
+        }
+        <button type="button" aria-label="Next page" [disabled]="page() === totalPages" (click)="setPage(page() + 1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5 5.5-5 5.5" /></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>
+
+@if (modalOpen()) {
+  <div class="modal-backdrop" (click)="modalOpen.set(false)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="measurement-modal-title" (click)="$event.stopPropagation()">
+      <h2 id="measurement-modal-title">Add Measurement</h2>
+      <p>Record a new water level measurement.</p>
+      <label>Reservoir
+        <select>
+          @for (name of reservoirNames.slice(1); track name) { <option>{{ name }}</option> }
+        </select>
+      </label>
+      <label>Recorded volume<input type="number" placeholder="Volume in m³" /></label>
+      <label>Measurement date<input type="date" /></label>
+      <div class="modal-actions">
+        <button type="button" class="cancel" (click)="modalOpen.set(false)">Cancel</button>
+        <button type="button" class="save" (click)="modalOpen.set(false)">Save Measurement</button>
+      </div>
+    </div>
+  </div>
+}
