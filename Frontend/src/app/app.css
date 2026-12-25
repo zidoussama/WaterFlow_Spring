@@ -9,6 +9,13 @@
   background: #f4f7fb;
 }
 
+.main-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .page-content {
   flex: 1;
   min-width: 0;

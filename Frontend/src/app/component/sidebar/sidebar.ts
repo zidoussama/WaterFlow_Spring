@@ -8,11 +8,11 @@ interface NavItem {
 }
 
 @Component({
-  selector: 'app-appbar',
-  templateUrl: './appbar.html',
-  styleUrl: './appbar.css',
+  selector: 'app-sidebar',
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.css',
 })
-export class Appbar {
+export class Sidebar {
   protected readonly workspaceItems: NavItem[] = [
     { label: 'Dashboard', icon: 'grid', active: true },
     { label: 'Reservoirs', icon: 'reservoir' },
