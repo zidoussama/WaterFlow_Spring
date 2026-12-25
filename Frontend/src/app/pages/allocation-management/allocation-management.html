@@ -1,0 +1,101 @@
+<section class="allocation-page">
+  <div class="page-header">
+    <div>
+      <h1>Allocation Management</h1>
+      <p>Allocate water quotas within verified reservoir and network limits.</p>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <article class="metric-card">
+      <div class="metric-icon cyan">
+        <svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 8-6 11a6 6 0 0 0 12 0c0-3-3-7-6-11Z" /></svg>
+      </div>
+      <p>Total Available Water</p>
+      <strong>10.49M <small>m³</small></strong>
+    </article>
+    <article class="metric-card">
+      <div class="metric-icon cyan">
+        <svg viewBox="0 0 24 24"><path d="M4 7h6M14 7h6M4 17h6M14 17h6M7 4v6M17 14v6" /><circle cx="12" cy="7" r="2" /><circle cx="12" cy="17" r="2" /></svg>
+      </div>
+      <p>Already Allocated</p>
+      <strong>7.15M <small>m³</small></strong>
+    </article>
+    <article class="metric-card">
+      <div class="metric-icon pale">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5ZM8 7h8M8 11h8M8 15h5" /></svg>
+      </div>
+      <p>Remaining Allocatable</p>
+      <strong>3.34M <small>m³</small></strong>
+    </article>
+    <article class="metric-card">
+      <div class="metric-icon pale">
+        <svg viewBox="0 0 24 24"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3ZM8 3v15M16 6v15" /></svg>
+      </div>
+      <p>Total Regional Demand</p>
+      <strong>7.65M <small>m³</small></strong>
+    </article>
+  </div>
+
+  <div class="allocation-grid">
+    <article class="panel form-panel">
+      <h2>Allocate Water</h2>
+      <p>Create a scheduled distribution plan for an agricultural region.</p>
+
+      @if (notice()) {
+        <div class="notice">{{ notice() }}</div>
+      }
+
+      <label>Agricultural region
+        <select [value]="region()" (change)="updateRegion($event)">
+          <option value="" disabled>Select a region</option>
+          @for (item of regions; track item) { <option [value]="item">{{ item }}</option> }
+        </select>
+      </label>
+
+      <label>Reservoir
+        <select [value]="reservoir()" (change)="updateReservoir($event)">
+          <option value="" disabled>Select a reservoir</option>
+          @for (item of reservoirs; track item) { <option [value]="item">{{ item }}</option> }
+        </select>
+      </label>
+
+      <label>Requested water volume (m³)
+        <input type="number" min="0" placeholder="e.g. 100,000" [value]="volume()" (input)="updateVolume($event)" />
+      </label>
+
+      <label>Scheduled distribution date
+        <input type="date" [value]="date()" (input)="updateDate($event)" />
+      </label>
+
+      <div class="form-actions">
+        <button type="button" (click)="createPlan()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Create Distribution Plan
+        </button>
+      </div>
+    </article>
+
+    <article class="panel summary-panel">
+      <h2>Allocation Summary</h2>
+      <p>Relative share of allocated water by region</p>
+
+      <div class="summary-content">
+        <div class="donut">
+          <div>
+            <strong>{{ allocated() }}M</strong>
+            <span>m³ allocated</span>
+          </div>
+        </div>
+
+        <div class="allocation-list">
+          <div><span><i class="north"></i>North Valley</span><strong>31%</strong></div>
+          <div><span><i class="central"></i>Central Plains</span><strong>25%</strong></div>
+          <div><span><i class="west"></i>West Foothills</span><strong>18%</strong></div>
+          <div><span><i class="east"></i>East Highlands</span><strong>14%</strong></div>
+          <div><span><i class="south"></i>South Basin</span><strong>12%</strong></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

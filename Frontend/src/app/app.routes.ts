@@ -4,6 +4,7 @@ import { Reservoirs } from './pages/reservoirs/reservoirs';
 import { WaterMeasurements } from './pages/water-measurements/water-measurements';
 import { Regions } from './pages/regions/regions';
 import { DistributionPlans } from './pages/distribution-plans/distribution-plans';
+import { AllocationManagement } from './pages/allocation-management/allocation-management';
 
 export const routes: Routes = [
   { path: 'dashboard', component: Dashboard },
@@ -11,5 +12,6 @@ export const routes: Routes = [
   { path: 'water-measurements', component: WaterMeasurements },
   { path: 'regions', component: Regions },
   { path: 'distribution-plans', component: DistributionPlans },
+  { path: 'allocation-management', component: AllocationManagement },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 ];
