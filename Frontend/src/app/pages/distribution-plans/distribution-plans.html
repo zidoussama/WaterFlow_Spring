@@ -1,0 +1,112 @@
+<section class="plans-page">
+  <div class="page-header">
+    <div>
+      <h1>Distribution Plans</h1>
+      <p>Review and schedule water deliveries across regions.</p>
+    </div>
+    <button class="add-button" type="button" (click)="modalOpen.set(true)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <span>Create Distribution Plan</span>
+    </button>
+  </div>
+
+  <div class="filters">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+      <input type="search" placeholder="Search distribution plans..." [value]="query()" (input)="updateQuery($event)" />
+    </label>
+
+    <label class="status-select">
+      <select [value]="statusFilter()" (change)="updateStatus($event)" aria-label="Filter by status">
+        <option>All statuses</option>
+        <option>Completed</option>
+        <option>Approved</option>
+        <option>Scheduled</option>
+        <option>Restricted</option>
+        <option>Rejected</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Plan ID</th>
+          <th>Region</th>
+          <th>Reservoir</th>
+          <th>Allocated volume</th>
+          <th>Scheduled date</th>
+          <th>Status</th>
+          <th class="actions-heading">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (plan of pagedPlans; track plan.id) {
+          <tr>
+            <td class="plan-id">{{ plan.id }}</td>
+            <td>{{ plan.region }}</td>
+            <td>{{ plan.reservoir }}</td>
+            <td>{{ plan.volume }}</td>
+            <td>{{ plan.date }}</td>
+            <td>
+              <span class="status" [class.approved]="plan.status === 'Approved'" [class.scheduled]="plan.status === 'Scheduled'" [class.restricted]="plan.status === 'Restricted'" [class.rejected]="plan.status === 'Rejected'">
+                <i></i>{{ plan.status }}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" aria-label="View plan">▧</button>
+                @if (canManage(plan.status)) {
+                  <button type="button" aria-label="Edit plan">✎</button>
+                  <button type="button" aria-label="Delete plan">×</button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+        @if (!pagedPlans.length) {
+          <tr><td class="empty-state" colspan="7">No distribution plans found.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <footer class="pagination">
+      <span class="range">{{ visibleRange }}</span>
+      <div class="pagination-actions">
+        <button type="button" aria-label="Previous page" [disabled]="page() === 1" (click)="setPage(page() - 1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5 5.5 5 5.5" /></svg>
+        </button>
+        @for (pageNumber of pages; track pageNumber) {
+          <button type="button" [class.current]="page() === pageNumber" (click)="setPage(pageNumber)">
+            {{ pageNumber }}
+          </button>
+        }
+        <button type="button" aria-label="Next page" [disabled]="page() === totalPages" (click)="setPage(page() + 1)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5 5.5-5 5.5" /></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>
+
+@if (modalOpen()) {
+  <div class="modal-backdrop" (click)="modalOpen.set(false)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title" (click)="$event.stopPropagation()">
+      <h2 id="plan-modal-title">Create Distribution Plan</h2>
+      <p>Schedule a water delivery for a region.</p>
+      <label>Region
+        <select><option>North Valley</option><option>Central Plains</option><option>West Foothills</option><option>East Highlands</option><option>South Basin</option></select>
+      </label>
+      <label>Reservoir
+        <select><option>Pine Valley</option><option>Lake Meridian</option><option>Westbrook</option><option>Cedar Ridge</option><option>Clearwater</option><option>Dry Creek</option></select>
+      </label>
+      <label>Allocated volume<input type="number" placeholder="Volume in m³" /></label>
+      <label>Scheduled date<input type="date" /></label>
+      <div class="modal-actions">
+        <button type="button" class="cancel" (click)="modalOpen.set(false)">Cancel</button>
+        <button type="button" class="save" (click)="modalOpen.set(false)">Create Plan</button>
+      </div>
+    </div>
+  </div>
+}
