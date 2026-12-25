@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  height: 100dvh;
+}
+
+.app-layout {
+  height: 100dvh;
+  display: flex;
+  background: #f4f7fb;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
