@@ -25,7 +25,7 @@ export class Sidebar {
   ];
 
   protected readonly administrationItems: NavItem[] = [
-    { label: 'Notifications', icon: 'bell', badge: 3 },
+    { label: 'Notifications', icon: 'bell', badge: 3, route: '/notifications' },
     { label: 'System Monitoring', icon: 'pulse' },
     { label: 'Settings', icon: 'settings' },
   ];

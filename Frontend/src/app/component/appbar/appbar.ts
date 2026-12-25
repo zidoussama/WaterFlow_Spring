@@ -26,6 +26,7 @@ export class Appbar {
       regions: 'Regions',
       'distribution-plans': 'Distribution Plans',
       'allocation-management': 'Allocation Management',
+      notifications: 'Notifications',
     };
     this.currentSection.set(labels[section] ?? 'Dashboard');
   }

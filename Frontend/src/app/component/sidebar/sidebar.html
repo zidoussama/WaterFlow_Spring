@@ -47,7 +47,7 @@
     <p class="section-title administration">Administration</p>
     <div class="nav-list">
       @for (item of administrationItems; track item.label) {
-        <button class="nav-item" type="button">
+        <button class="nav-item" [routerLink]="item.route" routerLinkActive="active" type="button">
           <span class="nav-icon" [attr.aria-label]="item.label" aria-hidden="true">
             @switch (item.icon) {
               @case ('bell') {
