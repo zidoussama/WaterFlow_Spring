@@ -16,7 +16,7 @@
     <p class="section-title">Workspace</p>
     <div class="nav-list">
       @for (item of workspaceItems; track item.label) {
-        <button class="nav-item" [class.active]="item.active" type="button">
+        <button class="nav-item" [routerLink]="item.route" routerLinkActive="active" type="button">
           <span class="nav-icon" [attr.aria-label]="item.label" aria-hidden="true">
             @switch (item.icon) {
               @case ('grid') {
