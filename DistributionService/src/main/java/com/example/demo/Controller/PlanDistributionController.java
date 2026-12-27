@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.Dto.PlanDistributionDto;
+import com.example.demo.Models.Status;
 import com.example.demo.Service.PlanDistributionService;
 
 import jakarta.validation.Valid;
@@ -64,5 +65,8 @@ public class PlanDistributionController {
 	public ResponseEntity<Map<String,Object>> getDashboardStatistics() {
 		return planDistributionService.getDashboardStatistics();
 	}
-	
+	@GetMapping("/getPlanDistributionByStatus/{status}")
+	public List<PlanDistributionDto> getPlanDistributionByStatus(@PathVariable Status status) {
+		return PlanDistributionDto.toDtoList(planDistributionService.getBYstatus(status));
+	}
 }

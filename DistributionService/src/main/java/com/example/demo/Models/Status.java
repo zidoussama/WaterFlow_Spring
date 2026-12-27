@@ -4,6 +4,7 @@ public enum Status {
 	APPROVED,
 	REJECTED,
 	SHCEDULED,
+	RESTRECTED
 	
 
 }

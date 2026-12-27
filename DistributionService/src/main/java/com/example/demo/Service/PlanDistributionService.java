@@ -14,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.demo.Dto.Reservoir;
 import com.example.demo.Models.PlanDistribution;
 import com.example.demo.Models.Region;
+import com.example.demo.Models.Status;
 import com.example.demo.Repository.PlanDistributionRepository;
 import com.example.demo.Repository.RegionRepository;
 import com.example.demo.feign.ReservoirFeign;
@@ -119,6 +120,9 @@ public class PlanDistributionService {
 	    status.put("NbRegion", NbRegion);
 	    
 	    return ResponseEntity.ok(status);
+	}
+	public List<PlanDistribution>getBYstatus(Status status) {
+		return planDistributionRepository.findBYstatus(status);
 	}
 	
 }

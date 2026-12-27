@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.example.demo.Models.PlanDistribution;
+import com.example.demo.Models.Status;
 
 public interface PlanDistributionRepository extends JpaRepository<PlanDistribution, Long> {
 	List<PlanDistribution> findByRegionId(Long regionId);
@@ -17,5 +18,7 @@ public interface PlanDistributionRepository extends JpaRepository<PlanDistributi
 	
 	Optional<PlanDistribution> findBydatePlanifiee(LocalDateTime datePlanifiee);
 	List<PlanDistribution> findByRegionIdAndReservoirId(Long regionId, Long reservoirId);
+	List<PlanDistribution> findBYstatus(Status status);
+	
 	
 }
