@@ -23,6 +23,7 @@ jobs:
   # 1. BACKEND TESTS
   # ==========================================
 
+  
   backend-test:
     name: Test - ${{ matrix.service }}
     runs-on: ubuntu-latest
@@ -50,6 +51,69 @@ jobs:
           java-version: '21'
           cache: maven
 
+      # Start Config Server unless we are testing Config Server itself
+      - name: Start Config Server
+        if: matrix.service != 'Config_Server'
+        run: |
+          (
+            cd Config_Server
+            if [ -f mvnw ]; then
+              chmod +x mvnw
+              ./mvnw -B spring-boot:run
+            else
+              mvn -B spring-boot:run
+            fi
+          ) > /tmp/config-server.log 2>&1 &
+
+      - name: Wait for Config Server
+        if: matrix.service != 'Config_Server'
+        run: |
+          echo "Waiting for Config Server on port 9097..."
+
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:9097/ApiGateway/default > /dev/null; then
+              echo "Config Server is ready!"
+              exit 0
+            fi
+            sleep 5
+          done
+
+          echo "Config Server failed to start."
+          cat /tmp/config-server.log
+          exit 1
+
+      # Eureka needs Config Server, so start it after Config Server
+      - name: Start Eureka
+        if: matrix.service != 'Config_Server' && matrix.service != 'Eureka_service'
+        run: |
+          (
+            cd Eureka_service
+            if [ -f mvnw ]; then
+              chmod +x mvnw
+              ./mvnw -B spring-boot:run
+            else
+              mvn -B spring-boot:run
+            fi
+          ) > /tmp/eureka.log 2>&1 &
+
+      - name: Wait for Eureka
+        if: matrix.service != 'Config_Server' && matrix.service != 'Eureka_service'
+        run: |
+          echo "Waiting for Eureka on port 9095..."
+
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:9095/eureka/apps > /dev/null; then
+              echo "Eureka is ready!"
+              exit 0
+            fi
+            sleep 5
+          done
+
+          echo "Eureka failed to start."
+          cat /tmp/eureka.log
+          exit 1
+
+      # Test the current matrix service
       - name: Test and Build
         working-directory: ${{ matrix.service }}
         run: |
@@ -58,6 +122,20 @@ jobs:
             ./mvnw -B clean verify
           else
             mvn -B clean verify
+          fi
+
+      # Display infrastructure logs if the job fails
+      - name: Show Infrastructure Logs
+        if: failure()
+        run: |
+          echo "========== CONFIG SERVER =========="
+          if [ -f /tmp/config-server.log ]; then
+            cat /tmp/config-server.log
+          fi
+
+          echo "========== EUREKA =========="
+          if [ -f /tmp/eureka.log ]; then
+            cat /tmp/eureka.log
           fi
 
 
