@@ -19,11 +19,11 @@ env:
 
 jobs:
 
- 
   # ==========================================
   # 1. BACKEND TESTS
   # ==========================================
 
+  
   backend-test:
     name: Test - ${{ matrix.service }}
     runs-on: ubuntu-latest
@@ -51,41 +51,36 @@ jobs:
           java-version: '21'
           cache: maven
 
-      # Build and start infrastructure dependencies
+      # Start Config Server unless we are testing Config Server itself
       - name: Start Config Server and Eureka
         if: matrix.service != 'Config_Server' && matrix.service != 'Eureka_service'
+        shell: bash
         run: |
           set -e
 
           echo "Building Config Server..."
-
           cd Config_Server
+          chmod +x mvnw
+          ./mvnw clean package -DskipTests
 
-          if [ -f mvnw ]; then
-            chmod +x mvnw
-            ./mvnw -B clean package -DskipTests
-          else
-            mvn -B clean package -DskipTests
-          fi
+          CONFIG_JAR=$(find target -maxdepth 1 -name '*.jar' ! -name '*-plain.jar' | head -n 1)
 
-          CONFIG_JAR=$(find target -maxdepth 1 -name '*.jar' \
-            ! -name '*-sources.jar' \
-            ! -name '*-javadoc.jar' | head -n 1)
+          echo "Starting Config Server..."
+          nohup java -jar "$CONFIG_JAR" \
+            --server.port=9097 \
+            > ../config-server.log 2>&1 &
 
-          nohup java -jar "$CONFIG_JAR" > ../config-server.log 2>&1 &
-
-          cd "$GITHUB_WORKSPACE"
+          cd ..
 
           echo "Waiting for Config Server..."
-
           for i in {1..60}; do
-            if curl -fsS http://localhost:9097/ApiGateway/default > /dev/null; then
+            if curl -fsS http://localhost:9097/actuator/health > /dev/null; then
               echo "Config Server is ready!"
               break
             fi
 
             if [ "$i" -eq 60 ]; then
-              echo "Config Server failed to start"
+              echo "Config Server failed to start."
               cat config-server.log
               exit 1
             fi
@@ -93,43 +88,42 @@ jobs:
             sleep 5
           done
 
-          echo "Building Eureka Server..."
-
+          echo "Building Eureka..."
           cd Eureka_service
+          chmod +x mvnw
+          ./mvnw clean package -DskipTests
 
-          if [ -f mvnw ]; then
-            chmod +x mvnw
-            ./mvnw -B clean package -DskipTests
-          else
-            mvn -B clean package -DskipTests
-          fi
+          EUREKA_JAR=$(find target -maxdepth 1 -name '*.jar' ! -name '*-plain.jar' | head -n 1)
 
-          EUREKA_JAR=$(find target -maxdepth 1 -name '*.jar' \
-            ! -name '*-sources.jar' \
-            ! -name '*-javadoc.jar' | head -n 1)
+          echo "Starting Eureka..."
+          nohup java -jar "$EUREKA_JAR" \
+            --server.port=9095 \
+            --spring.config.import=configserver:http://localhost:9097 \
+            > ../eureka.log 2>&1 &
 
-          nohup java -jar "$EUREKA_JAR" > ../eureka-server.log 2>&1 &
+          cd ..
 
-          cd "$GITHUB_WORKSPACE"
-
-          echo "Waiting for Eureka Server..."
-
+          echo "Waiting for Eureka..."
           for i in {1..60}; do
             if curl -fsS http://localhost:9095/eureka/apps > /dev/null; then
-              echo "Eureka Server is ready!"
+              echo "Eureka is ready!"
               break
             fi
 
             if [ "$i" -eq 60 ]; then
-              echo "Eureka Server failed to start"
-              cat eureka-server.log
+              echo "Eureka failed to start."
+              cat eureka.log
               exit 1
             fi
 
             sleep 5
           done
 
-      # Test current microservice
+          echo "Eureka failed to start."
+          cat /tmp/eureka.log
+          exit 1
+
+      # Test the current matrix service
       - name: Test and Build
         working-directory: ${{ matrix.service }}
         run: |
@@ -145,11 +139,14 @@ jobs:
         if: failure()
         run: |
           echo "========== CONFIG SERVER =========="
-          cat config-server.log 2>/dev/null || true
+          if [ -f /tmp/config-server.log ]; then
+            cat /tmp/config-server.log
+          fi
 
-          echo "========== EUREKA SERVER =========="
-          cat eureka-server.log 2>/dev/null || true
-
+          echo "========== EUREKA =========="
+          if [ -f /tmp/eureka.log ]; then
+            cat /tmp/eureka.log
+          fi
 
 
   # ==========================================
