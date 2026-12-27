@@ -122,7 +122,7 @@ public class PlanDistributionService {
 	    return ResponseEntity.ok(status);
 	}
 	public List<PlanDistribution>getBYstatus(Status status) {
-		return planDistributionRepository.findBYstatus(status);
+		return planDistributionRepository.findByStatus(status);
 	}
 	
 }
