@@ -1,6 +1,7 @@
 package com.example.demo.feign;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,6 @@ public interface ReservoirFeign {
 
 	@GetMapping("/api/reservoirs/{id}")
 	public Reservoir getReservoirById(@Valid @PathVariable Long id);
-	
 	@GetMapping("/api/reservoirs/nom/{nom}")
 	public Reservoir getReservoirByNom(@Valid @PathVariable String nom);
 	@GetMapping("/api/reservoirs/statut/{statut}")
@@ -33,4 +33,7 @@ public interface ReservoirFeign {
 	public ResponseEntity<String>DeleteReservoire(@Valid @PathVariable Long id);
 	@PutMapping("/api/reservoirs/update/{id}")
 	public ResponseEntity<String>UpdateReservooire(@Valid @PathVariable Long id,@Valid @RequestBody Reservoir r);
+	@GetMapping("/api/reservoirs//statuts")
+	public Map<String,Object> getReservoirsStatuts();
+	
 }

@@ -11,4 +11,6 @@ import com.example.demo.Models.StatutReservoir;
 public interface ReservoirReposiory extends JpaRepository<Reservoir, Long> {
 	 Optional<Reservoir> findByNom(String nom);
 	 List<Reservoir> findByStatut(StatutReservoir statut);
+	 Integer countByStatut(StatutReservoir statut);
+	 
 }

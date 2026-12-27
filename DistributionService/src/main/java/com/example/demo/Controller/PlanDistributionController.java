@@ -2,6 +2,8 @@ package com.example.demo.Controller;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -57,6 +59,10 @@ public class PlanDistributionController {
 	public ResponseEntity<String> updatePlanDistribution(@PathVariable Long id,
 			@Valid @RequestBody PlanDistributionDto planDistributionDto) {
 		return planDistributionService.updatePlanDistribution(id, PlanDistributionDto.toEntity(planDistributionDto));
+	}
+	@GetMapping("/DahboardStatistics")
+	public ResponseEntity<Map<String,Object>> getDashboardStatistics() {
+		return planDistributionService.getDashboardStatistics();
 	}
 	
 }

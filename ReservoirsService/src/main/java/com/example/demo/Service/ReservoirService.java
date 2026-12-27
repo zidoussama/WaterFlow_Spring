@@ -1,6 +1,8 @@
 package com.example.demo.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -64,5 +66,23 @@ public class ReservoirService {
 	}
 	public List<Reservoir> GetAllReservoire(){
 		return reservoirrepository.findAll();
+	}
+	
+	public Map<String,Object> Status() {
+	    Integer countCritique = reservoirrepository.countByStatut(StatutReservoir.CRITIQUE);
+	    Integer NbReservoirs = reservoirrepository.findAll().size();
+	    Double TotalCapacity = reservoirrepository.findAll().stream()
+	            .mapToDouble(Reservoir::getCapacite)
+	            .sum();
+	    Double TotalCurrentLevel = reservoirrepository.findAll().stream()
+	            .mapToDouble(Reservoir::getNiveauActuel)
+	            .sum();
+	    Map<String, Object> result = new HashMap<>();
+	    result.put("countCritique", countCritique);
+	    result.put("nbReservoirs", NbReservoirs);
+	    result.put("totalCapacity", TotalCapacity);
+	    result.put("totalCurrentLevel", TotalCurrentLevel);
+	    
+	    return result;
 	}
 }

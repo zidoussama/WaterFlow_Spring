@@ -1,6 +1,7 @@
 package com.example.demo.Controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -55,5 +56,9 @@ public class ReservoirController {
 	@PutMapping("/update/{id}")
 	public ResponseEntity<String>UpdateReservooire(@Valid @PathVariable Long id,@Valid @RequestBody ReservoirDto r){
 		return reservoirService.updateReservoir(id,ReservoirDto.toEntity(r));
+	}
+	@GetMapping("/statuts")
+	public Map<String,Object> getReservoirsStatuts() {
+	    return reservoirService.Status();
 	}
 }

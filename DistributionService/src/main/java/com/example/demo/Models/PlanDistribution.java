@@ -33,4 +33,8 @@ public class PlanDistribution {
 	@Column(nullable = false)
 	@NotNull(message = "La date de distribution ne peut pas être nulle")
 	private Long reservoirId;
+	
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false)
+	private Status Status;
 }

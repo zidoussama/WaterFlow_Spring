@@ -5,13 +5,15 @@ import java.util.List;
 
 import com.example.demo.Models.PlanDistribution;
 import com.example.demo.Models.Region;
+import com.example.demo.Models.Status;
 
 public record PlanDistributionDto(
 		Long id,
 		Long region,
 		Long reservoirId,
 		Double volumeAttribue,
-		LocalDateTime datePlanifiee
+		LocalDateTime datePlanifiee,
+		Status status
 		) {
 	
 	
@@ -21,7 +23,8 @@ public record PlanDistributionDto(
 				planDistribution.getRegion().getId(),
 				planDistribution.getReservoirId(),
 				planDistribution.getVolumeAttribue(),
-				planDistribution.getDatePlanifiee()
+				planDistribution.getDatePlanifiee(),
+				planDistribution.getStatus()
 				);
 	}
 	public static PlanDistribution toEntity (PlanDistributionDto planDistributionDto) {
@@ -33,7 +36,7 @@ public record PlanDistributionDto(
 		Region r = new Region();
 		r.setId(planDistributionDto.region());
 		planDistribution.setRegion(r);
-		
+		planDistribution.setStatus(planDistributionDto.status());
 		return planDistribution;
 	}
 	

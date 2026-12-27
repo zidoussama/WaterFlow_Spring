@@ -2,6 +2,7 @@ package com.example.demo.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,4 +106,19 @@ public class PlanDistributionService {
 	public List<PlanDistribution> getPlanDistributionByRegionIdAndReservoirId(Long regionId, Long reservoirId) {
 		return planDistributionRepository.findByRegionIdAndReservoirId(regionId, reservoirId);
 	}
+	
+	
+	public ResponseEntity<Map<String, Object>> getDashboardStatistics() {
+	    Map<String, Object> status = reservoirFeign.getReservoirsStatuts();
+	    Double totalVolumeAtribue = planDistributionRepository.findAll()
+				.stream().
+				mapToDouble(PlanDistribution::getVolumeAttribue)
+				.sum();
+	    Integer NbRegion = regionRepository.findAll().size();
+	    status.put("totalVolumeAtribue", totalVolumeAtribue);
+	    status.put("NbRegion", NbRegion);
+	    
+	    return ResponseEntity.ok(status);
+	}
+	
 }
