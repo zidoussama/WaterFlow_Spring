@@ -28,7 +28,6 @@ public class EventListner {
 
     @RabbitListener(queues = "itbs.q1")
     public void affiche(NiveauVarieEvent niveauVarieEvent) {
-
         // 1. Retrieve event information
         Long reservoirId = niveauVarieEvent.reservoirId();
         Double nouveauNiveau = niveauVarieEvent.nouveauNiveau();
@@ -38,7 +37,6 @@ public class EventListner {
         Double volumeScheduled = plansToRestrict.stream()
             .mapToDouble(PlanDistribution::getVolumeAttribue)
             .sum();
-
         // 4. Check if scheduled volume exceeds the new reservoir level
         if (volumeScheduled > nouveauNiveau) {
             // 5. Retrieve each plan's associated region

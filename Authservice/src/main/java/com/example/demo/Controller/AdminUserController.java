@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserSummary;
 import com.example.demo.Service.KeycloakUserService;
 @RestController
-@RequestMapping("/api/auth/admin/users")
+@RequestMapping("/auth/admin/users")
 @PreAuthorize("hasAuthority('ROLE_admin')")
 public class AdminUserController {
 	

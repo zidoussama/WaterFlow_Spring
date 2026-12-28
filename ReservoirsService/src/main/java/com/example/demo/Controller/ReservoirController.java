@@ -21,7 +21,7 @@ import com.example.demo.dto.ReservoirDto;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/reservoirs")
+@RequestMapping("/reservoirs")
 public class ReservoirController {
 
 	@Autowired

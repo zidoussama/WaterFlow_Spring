@@ -19,21 +19,21 @@ import jakarta.validation.Valid;
 @FeignClient(name = "ReservoirsService")
 public interface ReservoirFeign {
 
-	@GetMapping("/api/reservoirs/{id}")
+	@GetMapping("/reservoirs/{id}")
 	public Reservoir getReservoirById(@Valid @PathVariable Long id);
-	@GetMapping("/api/reservoirs/nom/{nom}")
+	@GetMapping("/reservoirs/nom/{nom}")
 	public Reservoir getReservoirByNom(@Valid @PathVariable String nom);
-	@GetMapping("/api/reservoirs/statut/{statut}")
+	@GetMapping("/reservoirs/statut/{statut}")
 	public List<Reservoir> getReservoirByStatut(@Valid @PathVariable String statut);
-	@GetMapping("/api/reservoirs/all")
+	@GetMapping("/reservoirs/all")
 	public List<Reservoir> GetAll();
-	@PostMapping("/api/reservoirs/add")
+	@PostMapping("/reservoirs/add")
 	public ResponseEntity<String>AddReservoire(@Valid @RequestBody Reservoir r);
-	@DeleteMapping("/api/reservoirs/delete/{id}")
+	@DeleteMapping("/reservoirs/delete/{id}")
 	public ResponseEntity<String>DeleteReservoire(@Valid @PathVariable Long id);
-	@PutMapping("/api/reservoirs/update/{id}")
+	@PutMapping("/reservoirs/update/{id}")
 	public ResponseEntity<String>UpdateReservooire(@Valid @PathVariable Long id,@Valid @RequestBody Reservoir r);
-	@GetMapping("/api/reservoirs//statuts")
+	@GetMapping("/reservoirs//statuts")
 	public Map<String,Object> getReservoirsStatuts();
 	
 }

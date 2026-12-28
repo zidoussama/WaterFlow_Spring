@@ -23,7 +23,7 @@ import com.example.demo.dto.MesureNiveauDto;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/MesureNiveau")
+@RequestMapping("/MesureNiveau")
 public class MesureNiveauController {
 
 	

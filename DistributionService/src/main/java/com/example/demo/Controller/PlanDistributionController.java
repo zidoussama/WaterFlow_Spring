@@ -22,7 +22,7 @@ import com.example.demo.Service.PlanDistributionService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/plan-distribution")
+@RequestMapping("/plan-distribution")
 public class PlanDistributionController {
 	@Autowired
 	private PlanDistributionService planDistributionService;
