@@ -1,7 +1,7 @@
 package com.example.demo.Models;
 
 public enum Status {
-	APPROVED,
+	COMPLETED,
 	REJECTED,
 	SHCEDULED,
 	RESTRECTED

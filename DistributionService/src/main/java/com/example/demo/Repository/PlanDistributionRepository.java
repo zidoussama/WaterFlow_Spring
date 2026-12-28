@@ -20,5 +20,7 @@ public interface PlanDistributionRepository extends JpaRepository<PlanDistributi
 	List<PlanDistribution> findByRegionIdAndReservoirId(Long regionId, Long reservoirId);
 	List<PlanDistribution> findByStatus(Status status);
 	
+	List<PlanDistribution> findByReservoirIdAndStatus(Long reservoirId, Status status);
+	
 	
 }

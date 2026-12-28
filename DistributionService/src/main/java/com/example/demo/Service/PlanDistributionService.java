@@ -3,17 +3,13 @@ package com.example.demo.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import com.example.demo.Dto.Reservoir;
 import com.example.demo.Models.PlanDistribution;
-import com.example.demo.Models.Region;
 import com.example.demo.Models.Status;
 import com.example.demo.Repository.PlanDistributionRepository;
 import com.example.demo.Repository.RegionRepository;
@@ -112,8 +108,8 @@ public class PlanDistributionService {
 	public ResponseEntity<Map<String, Object>> getDashboardStatistics() {
 	    Map<String, Object> status = reservoirFeign.getReservoirsStatuts();
 	    Double totalVolumeAtribue = planDistributionRepository.findAll()
-				.stream().
-				mapToDouble(PlanDistribution::getVolumeAttribue)
+				.stream()
+				.mapToDouble(PlanDistribution::getVolumeAttribue)
 				.sum();
 	    Integer NbRegion = regionRepository.findAll().size();
 	    status.put("totalVolumeAtribue", totalVolumeAtribue);
