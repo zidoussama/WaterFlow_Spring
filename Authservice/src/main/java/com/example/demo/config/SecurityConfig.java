@@ -22,15 +22,15 @@ public class SecurityConfig {
 	@Bean
 	 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.csrf(csrf -> csrf.ignoringRequestMatchers(
-				"/api/auth/login",
-				"/api/auth/logout",
-				"/api/auth/register"
+				"/auth/login",
+				"/auth/logout",
+				"/auth/register"
 				))
 		.authorizeHttpRequests(auth -> auth
 				.requestMatchers(HttpMethod.POST,
-						"/api/auth/register",
-						"/api/auth/login",
-						"/api/auth/logout").permitAll()
+						"/auth/register",
+						"/auth/login",
+						"/auth/logout").permitAll()
 				.requestMatchers("/api/auth/public/**").permitAll()
 				.requestMatchers(
 						"/swagger-ui.html",

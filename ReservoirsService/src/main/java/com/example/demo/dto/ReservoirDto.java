@@ -2,7 +2,6 @@ package com.example.demo.dto;
 
 import java.util.List;
 
-import com.example.demo.Models.MesureNiveau;
 import com.example.demo.Models.Reservoir;
 import com.example.demo.Models.StatutReservoir;
 
@@ -13,7 +12,7 @@ public record ReservoirDto(
 	    Double capacite,
 	    Double niveauActuel,
 	    StatutReservoir statut,
-	    List<MesureNiveau> mesuresNiveau
+	    List<MesureNiveauDto> mesuresNiveau
 	) {
 
 	    // Entity -> DTO
@@ -25,7 +24,9 @@ public record ReservoirDto(
 	            reservoir.getCapacite(),
 	            reservoir.getNiveauActuel(),
 	            reservoir.getStatut(),
-	            reservoir.getMesuresNiveau()
+	            reservoir.getMesuresNiveau() == null
+	                    ? List.of()
+	                    : MesureNiveauDto.toDtoList(reservoir.getMesuresNiveau())
 	        );
 	    }
 

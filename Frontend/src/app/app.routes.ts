@@ -6,14 +6,17 @@ import { Regions } from './pages/regions/regions';
 import { DistributionPlans } from './pages/distribution-plans/distribution-plans';
 import { AllocationManagement } from './pages/allocation-management/allocation-management';
 import { Notifications } from './pages/notifications/notifications';
+import { Login } from './pages/login/login';
+import { authGuard, loginGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-  { path: 'dashboard', component: Dashboard },
-  { path: 'reservoirs', component: Reservoirs },
-  { path: 'water-measurements', component: WaterMeasurements },
-  { path: 'regions', component: Regions },
-  { path: 'distribution-plans', component: DistributionPlans },
-  { path: 'allocation-management', component: AllocationManagement },
-  { path: 'notifications', component: Notifications },
+  { path: 'login', component: Login, canActivate: [loginGuard] },
+  { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
+  { path: 'reservoirs', component: Reservoirs, canActivate: [authGuard] },
+  { path: 'water-measurements', component: WaterMeasurements, canActivate: [authGuard] },
+  { path: 'regions', component: Regions, canActivate: [authGuard] },
+  { path: 'distribution-plans', component: DistributionPlans, canActivate: [authGuard] },
+  { path: 'allocation-management', component: AllocationManagement, canActivate: [authGuard] },
+  { path: 'notifications', component: Notifications, canActivate: [authGuard] },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 ];
