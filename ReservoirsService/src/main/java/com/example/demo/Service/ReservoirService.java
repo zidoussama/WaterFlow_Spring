@@ -28,12 +28,18 @@ public class ReservoirService {
 				new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservoir not found"));
 	}
 	public ResponseEntity<String>addReservoir(Reservoir reservoir) {
+		if (reservoir.getNiveauActuel() > reservoir.getCapacite()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Current level cannot exceed capacity");
+		}
+		
 		reservoirrepository.save(reservoir);
 		return ResponseEntity.ok("Reservoir added successfully");
 	}
 	public ResponseEntity<String> updateReservoir(Long id, Reservoir reservoirDto) {
 		reservoirrepository.findById(id).ifPresentOrElse(p -> {
-			
+			if (reservoirDto.getNiveauActuel() > reservoirDto.getCapacite()) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Current level cannot exceed capacity");
+			}
 			p.setNom(reservoirDto.getNom());
 			p.setLocalisation(reservoirDto.getLocalisation());
 			p.setCapacite(reservoirDto.getCapacite());

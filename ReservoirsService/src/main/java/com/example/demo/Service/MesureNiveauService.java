@@ -44,6 +44,10 @@ public class MesureNiveauService {
 		}
 	    Reservoir reservoir = rv.findById(dto.reservoirId())
 	    		.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Reservoir not found"));
+	    
+	    if(dto.volume()>reservoir.getCapacite()) {
+	    	throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Volume cannot exceed reservoir capacity");
+	    }
 	    MesureNiveau mesure = MesureNiveauDto.toEntity(dto);
 	    mesure.setReservoir(reservoir);
 	    MnRepo.save(mesure);

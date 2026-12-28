@@ -26,7 +26,7 @@ public class EventListner {
     @Autowired
     private RegionRepository regionRepository;
 
-    @RabbitListener(queues = "itbs.q1")
+    @RabbitListener(queues = "niveauVarie.q1")
     public void affiche(NiveauVarieEvent niveauVarieEvent) {
         // 1. Retrieve event information
         Long reservoirId = niveauVarieEvent.reservoirId();
