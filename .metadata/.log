@@ -5898,3 +5898,168 @@ Caused by: com.google.inject.OutOfScopeException: Cannot access session scope ou
 
 !ENTRY org.eclipse.lsp4e 2 0 2026-12-28 19:26:25.044
 !MESSAGE LS Hover Html and JDT hover html were naively concatenated as LS hover HTML BODY tag wasn't found
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:00.106
+!MESSAGE [Info]	[default] Context provider relatedFilesShim exceeded time budget of 150ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:00.922
+!MESSAGE [Info]	[fetchCompletions] Request f9403b24-aed2-436f-9e17-de4671695f92 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 812.3469999991357ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:00.937
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:05.441
+!MESSAGE [Info]	[fetchCompletions] Request 53077a5f-37a8-4b44-9c7d-53de8b34645e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 305.485300000757ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:05.506
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:05.862
+!MESSAGE [Info]	[fetchCompletions] Request 47d47136-f25e-4548-a450-7966d7a3a9d5 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 280.57290000095963ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:05.914
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:06.196
+!MESSAGE [Info]	[fetchCompletions] Request 9b179e5a-f6bd-4f14-a11d-ca0bf339a91c at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 266.30030000023544ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:06.233
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:06.634
+!MESSAGE [Info]	[fetchCompletions] Request 1b9d7eda-b5f8-4ec5-a30a-2962dbede744 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 361.8497999999672ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:06.686
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:06.976
+!MESSAGE [Info]	[fetchCompletions] Request 1ee9e4b7-2a7d-41c9-9545-1761462e0725 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 263.63480000011623ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:07.015
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:08.938
+!MESSAGE [Info]	[fetchCompletions] Request 75c6b888-60ca-425a-9885-d2a0dcd6c8a6 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 737.9945999998599ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:08.955
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:08.955
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:27.231
+!MESSAGE [Info]	[fetchCompletions] Request 2f097178-9f8b-4da3-b862-e0d18d0e922a at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 290.4307000003755ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:27.282
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:27.661
+!MESSAGE [Info]	[fetchCompletions] Request 8ced792b-c906-4c2b-ba83-2dc4daa1d418 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 346.1470999997109ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:27.668
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [null]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:27.668
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.044
+!MESSAGE [Info]	[fetchCompletions] Request da95ad6d-0db2-4f7d-9c50-bf21a10dce8d at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 650.019200000912ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.107
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.415
+!MESSAGE [Info]	[fetchCompletions] Request c54e026b-bfcf-49e2-b358-56130872b10b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 276.5770999994129ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.419
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [null]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.420
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:29.473
+!MESSAGE [Info]	[code-referencing] Calling Match
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:30.182
+!MESSAGE [Info]	[code-referencing] No match found
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:30.567
+!MESSAGE [Info]	[fetchCompletions] Request b8cce08e-f00c-4dec-9f2b-e2bbc806a75c at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 284.0404000002891ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:30.579
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:31.243
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:49.454
+!MESSAGE [Info]	[fetchCompletions] Request 992c0415-22d7-4aad-afa8-79c233a882af at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 689.9700000006706ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:49.509
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:49.815
+!MESSAGE [Info]	[fetchCompletions] Request 0298dcb2-42bd-4367-a8e7-fed955831be8 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 275.88040000014007ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:49.859
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:50.205
+!MESSAGE [Info]	[fetchCompletions] Request ce74e52a-c25b-4689-84a4-c3795210200b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 325.8802000004798ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:50.208
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:53:51.615
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:07.448
+!MESSAGE [Info]	[fetchCompletions] Request 225403a1-9366-487e-ba13-ee13ee293bc9 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 335.96369999833405ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:07.454
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:07.809
+!MESSAGE [Info]	[fetchCompletions] Request cf396da4-efb7-4004-8f0e-3f2699ad398b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 312.4838999994099ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:07.812
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:08.165
+!MESSAGE [Info]	[fetchCompletions] Request bfc1cee6-342c-4ba0-89b6-1a57a6f48be9 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 297.2976999990642ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:08.165
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:08.445
+!MESSAGE [Info]	[ghostText] Filtered out solution matching next line
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:09.284
+!MESSAGE [Info]	[fetchCompletions] Request 9482446d-de82-4bcb-8bbb-64b32053e22b at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 301.403599999845ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:09.288
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:09.865
+!MESSAGE [Info]	[fetchCompletions] Request 27b3f26f-4f4a-4ac1-9f87-077c78595729 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 295.72719999961555ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:09.875
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:11.224
+!MESSAGE [Info]	[fetchCompletions] Request 5b9c61ee-24df-4bce-9f16-a387ac83155c at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 285.7235999982804ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:11.231
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:12.541
+!MESSAGE [Info]	[fetchCompletions] Request ee99f572-16c8-4cde-ad7b-a8b5f4a9e317 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 350.9945000000298ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:12.600
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:12.973
+!MESSAGE [Info]	[fetchCompletions] Request 5c96c73a-493c-4c1e-a875-ce5a633240c4 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 292.91739999875426ms
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-28 20:54:13.024
+!MESSAGE [Info]	[streamChoices] solution 0 returned. finish reason: [stop]

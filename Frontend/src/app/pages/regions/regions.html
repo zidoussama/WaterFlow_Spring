@@ -4,17 +4,25 @@
       <h1>Regions</h1>
       <p>Manage agricultural regions, water requirements, and priorities.</p>
     </div>
-    <button class="add-button" type="button" (click)="modalOpen.set(true)">
+    <button class="add-button" type="button" (click)="openCreate()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       <span>Add Region</span>
     </button>
   </div>
 
   <div class="filters">
-    <label class="search-box">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-      <input type="search" placeholder="Search regions..." [value]="query()" (input)="updateQuery($event)" />
-    </label>
+    <form class="lookup-form" (ngSubmit)="searchByName()">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+        <input name="regionNameSearch" type="search" placeholder="Search exact region name..." [value]="query()" (input)="updateQuery($event)" />
+      </label>
+      <button class="filter-button" type="submit" [disabled]="loading()">Search</button>
+    </form>
+
+    <form class="lookup-form area-lookup" (ngSubmit)="searchByArea()">
+      <input name="areaSearch" type="number" min="0" step="any" placeholder="Agricultural area (ha)" [value]="areaQuery()" (input)="updateAreaQuery($event)" />
+      <button class="filter-button secondary" type="submit" [disabled]="loading()">Find area</button>
+    </form>
 
     <label class="priority-select">
       <select [value]="priorityFilter()" (change)="updatePriority($event)" aria-label="Filter by priority">
@@ -24,65 +32,91 @@
         <option>Low</option>
       </select>
     </label>
+    <button class="filter-button secondary clear-filter" type="button" (click)="clearFilters()" [disabled]="loading()">Clear filters</button>
   </div>
 
-  <div class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th>Region</th>
-          <th>Agricultural area</th>
-          <th>Water requirement</th>
-          <th>Allocated water</th>
-          <th>Remaining requirement</th>
-          <th>Priority</th>
-          <th class="actions-heading">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (region of filteredRegions; track region.name) {
+  @if (success()) {
+    <p class="page-state page-success" role="status">{{ success() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="page-state" role="status">Loading regions…</p>
+  } @else if (error() && !modalMode()) {
+    <div class="page-state page-error" role="alert">
+      <p>Could not load regions: {{ error() }}</p>
+      <button type="button" (click)="loadRegions()">Try again</button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table>
+        <thead>
           <tr>
-            <td class="region-name">{{ region.name }}</td>
-            <td>{{ region.area }}</td>
-            <td>{{ region.requirement }}</td>
-            <td>{{ region.allocated }}</td>
-            <td>{{ region.remaining }}</td>
-            <td>
-              <span class="priority" [class.high]="region.priority === 'High'" [class.low]="region.priority === 'Low'">
-                <i></i>{{ region.priority }}
-              </span>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button type="button" aria-label="Edit region">✎</button>
-                <button type="button" aria-label="Delete region">♲</button>
-              </div>
-            </td>
+            <th>Region</th>
+            <th>Agricultural area</th>
+            <th>Water requirement</th>
+            <th>Allocated water</th>
+            <th>Remaining requirement</th>
+            <th>Priority</th>
+            <th class="actions-heading">Actions</th>
           </tr>
-        }
-        @if (!filteredRegions.length) {
-          <tr><td class="empty-state" colspan="7">No regions found.</td></tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          @for (region of filteredRegions(); track region.id) {
+            <tr>
+              <td class="region-name">{{ region.name }}</td>
+              <td>{{ formatArea(region.area) }}</td>
+              <td>{{ formatVolume(region.requirement) }}</td>
+              <td>{{ formatVolume(region.allocated) }}</td>
+              <td>{{ formatVolume(region.remaining) }}</td>
+              <td>
+                <span class="priority" [class.high]="region.priority === 'High'" [class.low]="region.priority === 'Low'">
+                  <i></i>{{ region.priority }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" aria-label="Edit region" [disabled]="saving()" (click)="openEdit(region.id)">✎</button>
+                  <button type="button" aria-label="Delete region" [disabled]="saving()" (click)="removeRegion(region)">♲</button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td class="empty-state" colspan="7">No regions found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </section>
 
-@if (modalOpen()) {
-  <div class="modal-backdrop" (click)="modalOpen.set(false)">
+@if (modalMode(); as mode) {
+  <div class="modal-backdrop" (click)="closeModal()">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="region-modal-title" (click)="$event.stopPropagation()">
-      <h2 id="region-modal-title">Add Region</h2>
+      <h2 id="region-modal-title">{{ mode === 'edit' ? 'Edit Region' : 'Add Region' }}</h2>
       <p>Enter the agricultural region information.</p>
-      <label>Region name<input type="text" placeholder="Region name" /></label>
-      <label>Agricultural area<input type="text" placeholder="Area in hectares" /></label>
-      <label>Water requirement<input type="number" placeholder="Requirement in m³" /></label>
-      <label>Priority
-        <select><option>High</option><option>Medium</option><option>Low</option></select>
-      </label>
-      <div class="modal-actions">
-        <button type="button" class="cancel" (click)="modalOpen.set(false)">Cancel</button>
-        <button type="button" class="save" (click)="modalOpen.set(false)">Add Region</button>
-      </div>
+      <form (ngSubmit)="saveRegion()">
+        <label>Region name
+          <input name="regionName" [(ngModel)]="regionForm.nom" type="text" maxlength="50" required />
+        </label>
+        <label>Agricultural area (ha)
+          <input name="agriculturalArea" [(ngModel)]="regionForm.superficieAgricole" type="number" min="0" step="any" required />
+        </label>
+        <label>Water requirement (m³)
+          <input name="waterRequirement" [(ngModel)]="regionForm.besoinEau" type="number" min="0" step="any" required />
+        </label>
+        <label>Priority
+          <select name="priority" [(ngModel)]="regionForm.priority" required>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+        </label>
+        @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+        <div class="modal-actions">
+          <button type="button" class="cancel" (click)="closeModal()" [disabled]="saving()">Cancel</button>
+          <button type="submit" class="save" [disabled]="saving()">{{ saving() ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Add Region' }}</button>
+        </div>
+      </form>
     </div>
   </div>
 }

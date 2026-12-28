@@ -55,6 +55,7 @@ public class RegionService {
 					c.setNom(region.getNom());
 					c.setSuperficieAgricole(region.getSuperficieAgricole());
 					c.setBesoinEau(region.getBesoinEau());
+					c.setPriority(region.getPriority());
 					regionRepository.save(c);
 				}, 
 				()->{
