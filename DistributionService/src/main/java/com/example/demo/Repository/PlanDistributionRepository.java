@@ -22,5 +22,7 @@ public interface PlanDistributionRepository extends JpaRepository<PlanDistributi
 	
 	List<PlanDistribution> findByReservoirIdAndStatus(Long reservoirId, Status status);
 	
+	List<PlanDistribution> findByDatePlanifieeBeforeAndStatusIn(LocalDateTime date,List<Status> statuses);
+	
 	
 }

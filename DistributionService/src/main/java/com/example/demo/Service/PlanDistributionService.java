@@ -6,7 +6,9 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import com.example.demo.Dto.Reservoir;
 import com.example.demo.Models.PlanDistribution;
@@ -127,6 +129,28 @@ public class PlanDistributionService {
 	}
 	public List<PlanDistribution>getBYstatus(Status status) {
 		return planDistributionRepository.findByStatus(status);
+	}
+	
+	@Scheduled(fixedRate = 60000)
+	@Transactional
+	public void completeScheduledPlans() {
+
+	    List<PlanDistribution> plans =
+	        planDistributionRepository.findByDatePlanifieeBeforeAndStatusIn(
+	            LocalDateTime.now(),
+	            List.of(Status.SHCEDULED, Status.RESTRECTED)
+	        );
+
+	    for (PlanDistribution plan : plans) {
+
+	        Reservoir reservoir =reservoirFeign.getReservoirById(plan.getReservoirId());
+	        Double newNiveauActuel =reservoir.getNiveauActuel() - plan.getVolumeAttribue();
+	        reservoir.setNiveauActuel(newNiveauActuel);
+	        reservoirFeign.UpdateReservooire(plan.getReservoirId(),reservoir);
+	        plan.setStatus(Status.COMPLETED);
+	    }
+
+	    planDistributionRepository.saveAll(plans);
 	}
 	
 }
