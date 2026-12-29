@@ -23,6 +23,7 @@ public class SecurityConfig {
 	 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.csrf(csrf -> csrf.ignoringRequestMatchers(
 				"/auth/login",
+				"/auth/refresh",
 				"/auth/logout",
 				"/auth/register"
 				))
@@ -30,6 +31,7 @@ public class SecurityConfig {
 				.requestMatchers(HttpMethod.POST,
 						"/auth/register",
 						"/auth/login",
+						"/auth/refresh",
 						"/auth/logout").permitAll()
 				.requestMatchers("/api/auth/public/**").permitAll()
 				.requestMatchers(

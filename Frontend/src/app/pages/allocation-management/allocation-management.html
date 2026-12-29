@@ -4,98 +4,241 @@
       <h1>Allocation Management</h1>
       <p>Allocate water quotas within verified reservoir and network limits.</p>
     </div>
+    <button class="primary-button" type="button" (click)="openCreate()" [disabled]="loading() || !regions().length || !reservoirs().length">
+      <span aria-hidden="true">+</span>
+      Create allocation
+    </button>
   </div>
 
-  <div class="metric-grid">
-    <article class="metric-card">
-      <div class="metric-icon cyan">
-        <svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 8-6 11a6 6 0 0 0 12 0c0-3-3-7-6-11Z" /></svg>
-      </div>
-      <p>Total Available Water</p>
-      <strong>10.49M <small>m³</small></strong>
-    </article>
-    <article class="metric-card">
-      <div class="metric-icon cyan">
-        <svg viewBox="0 0 24 24"><path d="M4 7h6M14 7h6M4 17h6M14 17h6M7 4v6M17 14v6" /><circle cx="12" cy="7" r="2" /><circle cx="12" cy="17" r="2" /></svg>
-      </div>
-      <p>Already Allocated</p>
-      <strong>7.15M <small>m³</small></strong>
-    </article>
-    <article class="metric-card">
-      <div class="metric-icon pale">
-        <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5ZM8 7h8M8 11h8M8 15h5" /></svg>
-      </div>
-      <p>Remaining Allocatable</p>
-      <strong>3.34M <small>m³</small></strong>
-    </article>
-    <article class="metric-card">
-      <div class="metric-icon pale">
-        <svg viewBox="0 0 24 24"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3ZM8 3v15M16 6v15" /></svg>
-      </div>
-      <p>Total Regional Demand</p>
-      <strong>7.65M <small>m³</small></strong>
-    </article>
-  </div>
+  @if (success()) {
+    <p class="page-state page-success" role="status">{{ success() }}</p>
+  }
 
-  <div class="allocation-grid">
-    <article class="panel form-panel">
-      <h2>Allocate Water</h2>
-      <p>Create a scheduled distribution plan for an agricultural region.</p>
+  @if (loading()) {
+    <p class="page-state" role="status">Loading allocation data…</p>
+  } @else if (error() && !planMode()) {
+    <div class="page-state page-error" role="alert">
+      <p>Allocation data could not be loaded: {{ error() }}</p>
+      <button type="button" (click)="loadData()">Try again</button>
+    </div>
+  } @else {
+    <div class="metric-grid">
+      <article class="metric-card">
+        <div class="metric-icon cyan">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 8-6 11a6 6 0 0 0 12 0c0-3-3-7-6-11Z" /></svg>
+        </div>
+        <p>Total Current Water</p>
+        <strong>{{ formatVolume(totalCurrentWater()) }}</strong>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon cyan">
+          <svg viewBox="0 0 24 24"><path d="M4 7h6M14 7h6M4 17h6M14 17h6M7 4v6M17 14v6" /><circle cx="12" cy="7" r="2" /><circle cx="12" cy="17" r="2" /></svg>
+        </div>
+        <p>Already Allocated</p>
+        <strong>{{ formatVolume(totalAllocated()) }}</strong>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon pale">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5ZM8 7h8M8 11h8M8 15h5" /></svg>
+        </div>
+        <p>Remaining Allocatable</p>
+        <strong>{{ formatVolume(remainingWater()) }}</strong>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon pale">
+          <svg viewBox="0 0 24 24"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3ZM8 3v15M16 6v15" /></svg>
+        </div>
+        <p>Total Regional Demand</p>
+        <strong>{{ formatVolume(regionalDemand()) }}</strong>
+      </article>
+    </div>
 
-      @if (notice()) {
-        <div class="notice">{{ notice() }}</div>
-      }
+    <div class="allocation-grid">
+      <article class="panel summary-panel">
+        <h2>Allocation Summary</h2>
+        <p>Allocated volume by region</p>
 
-      <label>Agricultural region
-        <select [value]="region()" (change)="updateRegion($event)">
-          <option value="" disabled>Select a region</option>
-          @for (item of regions; track item) { <option [value]="item">{{ item }}</option> }
-        </select>
-      </label>
-
-      <label>Reservoir
-        <select [value]="reservoir()" (change)="updateReservoir($event)">
-          <option value="" disabled>Select a reservoir</option>
-          @for (item of reservoirs; track item) { <option [value]="item">{{ item }}</option> }
-        </select>
-      </label>
-
-      <label>Requested water volume (m³)
-        <input type="number" min="0" placeholder="e.g. 100,000" [value]="volume()" (input)="updateVolume($event)" />
-      </label>
-
-      <label>Scheduled distribution date
-        <input type="date" [value]="date()" (input)="updateDate($event)" />
-      </label>
-
-      <div class="form-actions">
-        <button type="button" (click)="createPlan()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          Create Distribution Plan
-        </button>
-      </div>
-    </article>
-
-    <article class="panel summary-panel">
-      <h2>Allocation Summary</h2>
-      <p>Relative share of allocated water by region</p>
-
-      <div class="summary-content">
-        <div class="donut">
-          <div>
-            <strong>{{ allocated() }}M</strong>
-            <span>m³ allocated</span>
+        @if (regionAllocations().length) {
+          <div class="summary-content">
+            <div class="donut" [style.background]="allocationChart()">
+              <div>
+                <strong>{{ formatVolume(totalAllocated()) }}</strong>
+                <span>total allocated</span>
+              </div>
+            </div>
+            <div class="allocation-list">
+              @for (allocation of regionAllocations(); track allocation.id) {
+                <div>
+                  <span><i [style.background]="allocation.color"></i>{{ allocation.name }}</span>
+                  <strong>{{ allocation.share | number:'1.0-1' }}%</strong>
+                </div>
+              }
+            </div>
           </div>
-        </div>
+        } @else {
+          <p class="empty-summary">No allocations have been recorded yet.</p>
+        }
+      </article>
 
-        <div class="allocation-list">
-          <div><span><i class="north"></i>North Valley</span><strong>31%</strong></div>
-          <div><span><i class="central"></i>Central Plains</span><strong>25%</strong></div>
-          <div><span><i class="west"></i>West Foothills</span><strong>18%</strong></div>
-          <div><span><i class="east"></i>East Highlands</span><strong>14%</strong></div>
-          <div><span><i class="south"></i>South Basin</span><strong>12%</strong></div>
+      <article class="panel form-panel">
+        <h2>Allocation workflow</h2>
+        <p>Create a scheduled distribution plan for a region.</p>
+        <ul class="workflow-list">
+          <li><span>1</span> Choose a region and an available reservoir.</li>
+          <li><span>2</span> Enter the requested volume and scheduled date.</li>
+          <li><span>3</span> Submit the plan; the service validates available water.</li>
+        </ul>
+        <button class="secondary-button" type="button" (click)="openCreate()" [disabled]="!regions().length || !reservoirs().length">
+          Create distribution plan
+        </button>
+      </article>
+    </div>
+
+    <section class="panel plans-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Distribution allocations</h2>
+          <p>View, filter, update, and remove allocation plans.</p>
         </div>
+        <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button>
       </div>
-    </article>
-  </div>
+
+      <div class="filters">
+        <label class="search-box">
+          <span class="visually-hidden">Search allocations</span>
+          <input type="search" placeholder="Search ID, region or reservoir…" [value]="query()" (input)="updateQuery($event)" />
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by region</span>
+          <select [ngModel]="regionFilter()" (ngModelChange)="updateRegionFilter($event)">
+            <option value="">All regions</option>
+            @for (region of regions(); track region.id) {
+              <option [value]="region.id">{{ region.nom }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by reservoir</span>
+          <select [ngModel]="reservoirFilter()" (ngModelChange)="updateReservoirFilter($event)">
+            <option value="">All reservoirs</option>
+            @for (reservoir of reservoirs(); track reservoir.id) {
+              <option [value]="reservoir.id">{{ reservoir.nom }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by status</span>
+          <select [ngModel]="statusFilter()" (ngModelChange)="updateStatusFilter($event)">
+            <option value="">All statuses</option>
+            <option value="SHCEDULED">Scheduled</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="RESTRECTED">Restricted</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </label>
+        <label class="date-filter">
+          <span class="visually-hidden">Filter by scheduled date and time</span>
+          <input type="datetime-local" [value]="dateFilter()" (change)="updateDateFilter($event)" />
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Plan ID</th>
+              <th>Region</th>
+              <th>Reservoir</th>
+              <th>Allocated volume</th>
+              <th>Scheduled date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (plan of filteredPlans(); track plan.id) {
+              <tr>
+                <td class="plan-id">{{ planLabel(plan.id) }}</td>
+                <td>{{ plan.region }}</td>
+                <td>{{ plan.reservoir }}</td>
+                <td>{{ formatVolume(plan.volume) }}</td>
+                <td>{{ formatDate(plan.date) }}</td>
+                <td><span class="status" [class]="plan.status.toLowerCase()">{{ statusLabel(plan.status) }}</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" (click)="openView(plan.id)" [disabled]="saving()">View</button>
+                    <button type="button" (click)="openEdit(plan.id)" [disabled]="saving()">Edit</button>
+                    <button type="button" class="delete-action" (click)="removePlan(plan)" [disabled]="saving()">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td class="empty-state" colspan="7">No allocations match these filters.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
 </section>
+
+@if (planMode(); as mode) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="allocation-modal-title" (click)="$event.stopPropagation()">
+      @if (mode === 'view' && selectedPlan(); as plan) {
+        <h2 id="allocation-modal-title">Allocation {{ planLabel(plan.id) }}</h2>
+        <p>Plan details retrieved from the Distribution Service.</p>
+        <dl class="plan-details">
+          <div><dt>Region</dt><dd>{{ plan.region }}</dd></div>
+          <div><dt>Reservoir</dt><dd>{{ plan.reservoir }}</dd></div>
+          <div><dt>Allocated volume</dt><dd>{{ formatVolume(plan.volume) }}</dd></div>
+          <div><dt>Scheduled date</dt><dd>{{ formatDate(plan.date) }}</dd></div>
+          <div><dt>Status</dt><dd>{{ statusLabel(plan.status) }}</dd></div>
+        </dl>
+        <div class="modal-actions"><button type="button" class="secondary-button" (click)="closeModal()">Close</button></div>
+      } @else {
+        <h2 id="allocation-modal-title">{{ mode === 'edit' ? 'Edit allocation' : 'Create allocation' }}</h2>
+        <p>Schedule a water delivery for a region.</p>
+        <form (ngSubmit)="savePlan()">
+          <label>Region
+            <select name="region" [(ngModel)]="planForm.region" required>
+              <option [ngValue]="0" disabled>Select a region</option>
+              @for (region of regions(); track region.id) {
+                <option [ngValue]="region.id">{{ region.nom }}</option>
+              }
+            </select>
+          </label>
+          <label>Reservoir
+            <select name="reservoirId" [(ngModel)]="planForm.reservoirId" required>
+              <option [ngValue]="0" disabled>Select a reservoir</option>
+              @for (reservoir of reservoirs(); track reservoir.id) {
+                <option [ngValue]="reservoir.id">{{ reservoir.nom }} — {{ formatVolume(reservoir.niveauActuel) }} available</option>
+              }
+            </select>
+          </label>
+          <label>Requested water volume (m³)
+            <input name="volumeAttribue" type="number" min="0.01" step="any" [(ngModel)]="planForm.volumeAttribue" required />
+          </label>
+          <label>Scheduled distribution date
+            <input name="datePlanifiee" type="datetime-local" [(ngModel)]="planForm.datePlanifiee" required />
+          </label>
+          <label>Status
+            <select name="status" [(ngModel)]="planForm.status" required>
+              <option value="SHCEDULED">Scheduled</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="RESTRECTED">Restricted</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </label>
+          @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" (click)="closeModal()" [disabled]="saving()">Cancel</button>
+            <button type="submit" class="primary-button" [disabled]="saving() || !regions().length || !reservoirs().length">
+              {{ saving() ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Create allocation' }}
+            </button>
+          </div>
+        </form>
+      }
+    </section>
+  </div>
+}

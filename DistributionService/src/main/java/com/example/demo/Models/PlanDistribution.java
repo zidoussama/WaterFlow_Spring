@@ -36,7 +36,7 @@ public class PlanDistribution {
 	
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
-	private Status Status;
+	private Status status;
 	
 	@Transient
 	private Reservoir reservoir;

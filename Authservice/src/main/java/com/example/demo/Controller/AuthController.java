@@ -13,6 +13,7 @@ import com.example.demo.dto.KeycloakToken;
 import com.example.demo.dto.Login;
 import com.example.demo.dto.LogoutRequest;
 import com.example.demo.dto.Register;
+import com.example.demo.dto.RefreshRequest;
 
 import jakarta.validation.Valid;
 
@@ -38,6 +39,11 @@ public class AuthController {
 	@PostMapping("/login")
 	public KeycloakToken login( @RequestBody Login request) {
 		return keycloakLoginService.login(request.email(), request.password());
+	}
+
+	@PostMapping("/refresh")
+	public KeycloakToken refresh(@Valid @RequestBody RefreshRequest request) {
+		return keycloakLoginService.refresh(request.refreshToken());
 	}
 
 	@PostMapping("/logout")

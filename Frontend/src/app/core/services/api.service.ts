@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { environment } from '../../../environments/environment';
-import Cookies from 'js-cookie';
+import { getAccessTokenForRequest } from './auth-tokens';
 
 const api = axios.create({
   baseURL: environment.apiUrl,
@@ -9,11 +9,12 @@ const api = axios.create({
   }
 });
 
-// Automatically attach JWT token to every request
 api.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get('token')
+  async (config) => {
+    const authEndpoint = /\/auth\/auth\/(login|register|refresh|logout)$/i.test(config.url ?? '');
+    if (authEndpoint) return config;
 
+    const token = await getAccessTokenForRequest();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
