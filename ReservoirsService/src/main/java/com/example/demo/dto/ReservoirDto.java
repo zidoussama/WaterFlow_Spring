@@ -11,8 +11,7 @@ public record ReservoirDto(
 	    String localisation,
 	    Double capacite,
 	    Double niveauActuel,
-	    StatutReservoir statut,
-	    List<MesureNiveauDto> mesuresNiveau
+	    StatutReservoir statut
 	) {
 
 	    // Entity -> DTO
@@ -23,10 +22,7 @@ public record ReservoirDto(
 	            reservoir.getLocalisation(),
 	            reservoir.getCapacite(),
 	            reservoir.getNiveauActuel(),
-	            reservoir.getStatut(),
-	            reservoir.getMesuresNiveau() == null
-	                    ? List.of()
-	                    : MesureNiveauDto.toDtoList(reservoir.getMesuresNiveau())
+	            reservoir.getStatut()
 	        );
 	    }
 

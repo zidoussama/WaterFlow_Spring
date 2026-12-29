@@ -4,7 +4,7 @@
       <h1>Distribution Plans</h1>
       <p>Review and schedule water deliveries across regions.</p>
     </div>
-    <button class="add-button" type="button" (click)="modalOpen.set(true)">
+    <button class="add-button" type="button" (click)="openCreate()" [disabled]="loading() || !regions().length || !reservoirs().length">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       <span>Create Distribution Plan</span>
     </button>
@@ -13,100 +13,167 @@
   <div class="filters">
     <label class="search-box">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-      <input type="search" placeholder="Search distribution plans..." [value]="query()" (input)="updateQuery($event)" />
+      <input type="search" placeholder="Search plan ID, region or reservoir..." [value]="query()" (input)="updateQuery($event)" />
     </label>
 
     <label class="status-select">
       <select [value]="statusFilter()" (change)="updateStatus($event)" aria-label="Filter by status">
         <option>All statuses</option>
         <option>Completed</option>
-        <option>Approved</option>
         <option>Scheduled</option>
         <option>Restricted</option>
         <option>Rejected</option>
       </select>
     </label>
+
+    <label class="status-select">
+      <select [value]="regionFilter()" (change)="updateRegion($event)" aria-label="Filter by region">
+        <option value="All regions">All regions</option>
+        @for (region of regions(); track region.id) {
+          <option [value]="region.id">{{ region.nom }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="status-select">
+      <select [value]="reservoirFilter()" (change)="updateReservoir($event)" aria-label="Filter by reservoir">
+        <option value="All reservoirs">All reservoirs</option>
+        @for (reservoir of reservoirs(); track reservoir.id) {
+          <option [value]="reservoir.id">{{ reservoir.nom }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="date-filter">
+      <span>Scheduled date</span>
+      <input type="datetime-local" [value]="dateFilter()" (change)="updateDate($event)" />
+    </label>
+    <button class="clear-filter" type="button" (click)="clearFilters()" [disabled]="loading()">Clear filters</button>
   </div>
 
-  <div class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th>Plan ID</th>
-          <th>Region</th>
-          <th>Reservoir</th>
-          <th>Allocated volume</th>
-          <th>Scheduled date</th>
-          <th>Status</th>
-          <th class="actions-heading">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (plan of pagedPlans; track plan.id) {
+  @if (success()) {
+    <p class="page-state page-success" role="status">{{ success() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="page-state" role="status">Loading distribution plans…</p>
+  } @else if (error() && !modalMode()) {
+    <div class="page-state page-error" role="alert">
+      <p>Could not load distribution plans: {{ error() }}</p>
+      <button type="button" (click)="loadPlans()">Try again</button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table>
+        <thead>
           <tr>
-            <td class="plan-id">{{ plan.id }}</td>
-            <td>{{ plan.region }}</td>
-            <td>{{ plan.reservoir }}</td>
-            <td>{{ plan.volume }}</td>
-            <td>{{ plan.date }}</td>
-            <td>
-              <span class="status" [class.approved]="plan.status === 'Approved'" [class.scheduled]="plan.status === 'Scheduled'" [class.restricted]="plan.status === 'Restricted'" [class.rejected]="plan.status === 'Rejected'">
-                <i></i>{{ plan.status }}
-              </span>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button type="button" aria-label="View plan">▧</button>
-                @if (canManage(plan.status)) {
-                  <button type="button" aria-label="Edit plan">✎</button>
-                  <button type="button" aria-label="Delete plan">×</button>
-                }
-              </div>
-            </td>
+            <th>Plan ID</th>
+            <th>Region</th>
+            <th>Reservoir</th>
+            <th>Allocated volume</th>
+            <th>Scheduled date</th>
+            <th>Status</th>
+            <th class="actions-heading">Actions</th>
           </tr>
-        }
-        @if (!pagedPlans.length) {
-          <tr><td class="empty-state" colspan="7">No distribution plans found.</td></tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (plan of pagedPlans(); track plan.id) {
+            <tr>
+              <td class="plan-id">{{ planLabel(plan.id) }}</td>
+              <td>{{ plan.region }}</td>
+              <td>{{ plan.reservoir }}</td>
+              <td>{{ formatVolume(plan.volume) }}</td>
+              <td>{{ formatDate(plan.date) }}</td>
+              <td>
+                <span class="status" [class.approved]="plan.status === 'Completed'" [class.scheduled]="plan.status === 'Scheduled'" [class.restricted]="plan.status === 'Restricted'" [class.rejected]="plan.status === 'Rejected'">
+                  <i></i>{{ plan.status }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" aria-label="View plan" [disabled]="saving()" (click)="openView(plan.id)">▧</button>
+                  @if (canManage(plan.status)) {
+                    <button type="button" aria-label="Edit plan" [disabled]="saving()" (click)="openEdit(plan.id)">✎</button>
+                    <button type="button" aria-label="Delete plan" [disabled]="saving()" (click)="removePlan(plan)">×</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td class="empty-state" colspan="7">No distribution plans found.</td></tr>
+          }
+        </tbody>
+      </table>
 
-    <footer class="pagination">
-      <span class="range">{{ visibleRange }}</span>
-      <div class="pagination-actions">
-        <button type="button" aria-label="Previous page" [disabled]="page() === 1" (click)="setPage(page() - 1)">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5 5.5 5 5.5" /></svg>
-        </button>
-        @for (pageNumber of pages; track pageNumber) {
-          <button type="button" [class.current]="page() === pageNumber" (click)="setPage(pageNumber)">
-            {{ pageNumber }}
+      <footer class="pagination">
+        <span class="range">{{ visibleRange() }}</span>
+        <div class="pagination-actions">
+          <button type="button" aria-label="Previous page" [disabled]="page() === 1" (click)="setPage(page() - 1)">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5 5.5 5 5.5" /></svg>
           </button>
-        }
-        <button type="button" aria-label="Next page" [disabled]="page() === totalPages" (click)="setPage(page() + 1)">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5 5.5-5 5.5" /></svg>
-        </button>
-      </div>
-    </footer>
-  </div>
+          @for (pageNumber of pages(); track pageNumber) {
+            <button type="button" [class.current]="page() === pageNumber" (click)="setPage(pageNumber)">{{ pageNumber }}</button>
+          }
+          <button type="button" aria-label="Next page" [disabled]="page() === totalPages()" (click)="setPage(page() + 1)">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5 5.5-5 5.5" /></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  }
 </section>
 
-@if (modalOpen()) {
-  <div class="modal-backdrop" (click)="modalOpen.set(false)">
+@if (modalMode(); as mode) {
+  <div class="modal-backdrop" (click)="closeModal()">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title" (click)="$event.stopPropagation()">
-      <h2 id="plan-modal-title">Create Distribution Plan</h2>
-      <p>Schedule a water delivery for a region.</p>
-      <label>Region
-        <select><option>North Valley</option><option>Central Plains</option><option>West Foothills</option><option>East Highlands</option><option>South Basin</option></select>
-      </label>
-      <label>Reservoir
-        <select><option>Pine Valley</option><option>Lake Meridian</option><option>Westbrook</option><option>Cedar Ridge</option><option>Clearwater</option><option>Dry Creek</option></select>
-      </label>
-      <label>Allocated volume<input type="number" placeholder="Volume in m³" /></label>
-      <label>Scheduled date<input type="date" /></label>
-      <div class="modal-actions">
-        <button type="button" class="cancel" (click)="modalOpen.set(false)">Cancel</button>
-        <button type="button" class="save" (click)="modalOpen.set(false)">Create Plan</button>
-      </div>
+      @if (mode === 'view' && selectedPlan(); as plan) {
+        <h2 id="plan-modal-title">Distribution plan {{ planLabel(plan.id) }}</h2>
+        <p>Plan information from the distribution service.</p>
+        <dl class="plan-details">
+          <div><dt>Region</dt><dd>{{ plan.region }}</dd></div>
+          <div><dt>Reservoir</dt><dd>{{ plan.reservoir }}</dd></div>
+          <div><dt>Allocated volume</dt><dd>{{ formatVolume(plan.volume) }}</dd></div>
+          <div><dt>Scheduled date</dt><dd>{{ formatDate(plan.date) }}</dd></div>
+          <div><dt>Status</dt><dd>{{ plan.status }}</dd></div>
+        </dl>
+        <div class="modal-actions"><button type="button" class="cancel" (click)="closeModal()">Close</button></div>
+      } @else {
+        <h2 id="plan-modal-title">{{ mode === 'edit' ? 'Edit Distribution Plan' : 'Create Distribution Plan' }}</h2>
+        <p>Schedule a water delivery for a region.</p>
+        <form (ngSubmit)="savePlan()">
+          <label>Region
+            <select name="region" [(ngModel)]="planForm.region" required>
+              @for (region of regions(); track region.id) { <option [ngValue]="region.id">{{ region.nom }}</option> }
+            </select>
+          </label>
+          <label>Reservoir
+            <select name="reservoirId" [(ngModel)]="planForm.reservoirId" required>
+              @for (reservoir of reservoirs(); track reservoir.id) { <option [ngValue]="reservoir.id">{{ reservoir.nom }}</option> }
+            </select>
+          </label>
+          <label>Allocated volume (m³)
+            <input name="volumeAttribue" type="number" min="0.01" step="any" [(ngModel)]="planForm.volumeAttribue" required />
+          </label>
+          <label>Scheduled date
+            <input name="datePlanifiee" type="datetime-local" [(ngModel)]="planForm.datePlanifiee" required />
+          </label>
+          <label>Status
+            <select name="status" [(ngModel)]="planForm.status" required>
+              <option value="SHCEDULED">Scheduled</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="RESTRECTED">Restricted</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </label>
+          @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+          <div class="modal-actions">
+            <button type="button" class="cancel" (click)="closeModal()" [disabled]="saving()">Cancel</button>
+            <button type="submit" class="save" [disabled]="saving() || !regions().length || !reservoirs().length">
+              {{ saving() ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Create Plan' }}
+            </button>
+          </div>
+        </form>
+      }
     </div>
   </div>
 }

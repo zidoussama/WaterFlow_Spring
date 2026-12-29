@@ -3,7 +3,6 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { Reservoirs } from './pages/reservoirs/reservoirs';
 import { WaterMeasurements } from './pages/water-measurements/water-measurements';
 import { Regions } from './pages/regions/regions';
-import { DistributionPlans } from './pages/distribution-plans/distribution-plans';
 import { AllocationManagement } from './pages/allocation-management/allocation-management';
 import { Notifications } from './pages/notifications/notifications';
 import { Login } from './pages/login/login';
@@ -15,7 +14,11 @@ export const routes: Routes = [
   { path: 'reservoirs', component: Reservoirs, canActivate: [authGuard] },
   { path: 'water-measurements', component: WaterMeasurements, canActivate: [authGuard] },
   { path: 'regions', component: Regions, canActivate: [authGuard] },
-  { path: 'distribution-plans', component: DistributionPlans, canActivate: [authGuard] },
+  {
+    path: 'distribution-plans',
+    loadComponent: () => import('./pages/distribution-plans/distribution-plans').then(module => module.DistributionPlans),
+    canActivate: [authGuard],
+  },
   { path: 'allocation-management', component: AllocationManagement, canActivate: [authGuard] },
   { path: 'notifications', component: Notifications, canActivate: [authGuard] },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },

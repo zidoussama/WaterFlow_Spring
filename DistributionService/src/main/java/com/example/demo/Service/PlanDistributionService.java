@@ -82,6 +82,7 @@ public class PlanDistributionService {
 					c.setReservoirId(planDistribution.getReservoirId());
 					c.setDatePlanifiee(planDistribution.getDatePlanifiee());
 					c.setVolumeAttribue(planDistribution.getVolumeAttribue());
+					c.setStatus(planDistribution.getStatus());
 					planDistributionRepository.save(c);
 				}, 
 				()->{
@@ -97,7 +98,14 @@ public class PlanDistributionService {
 	}
 	
 	public List<PlanDistribution> getAllPlanDistributions() {
-		return planDistributionRepository.findAll();
+		List<PlanDistribution> planDistributions = planDistributionRepository.findAll();
+		for (PlanDistribution plan : planDistributions) {
+			Reservoir reservoir = reservoirFeign.getReservoirById(plan.getReservoirId());
+			if (reservoir != null) {
+				plan.setReservoir(reservoir);
+			}
+		}
+		return planDistributions;
 	}
 	
 	public List<PlanDistribution> getPlanDistributionByRegionIdAndReservoirId(Long regionId, Long reservoirId) {
