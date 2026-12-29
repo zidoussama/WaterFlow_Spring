@@ -11,7 +11,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
   async (config) => {
-    const authEndpoint = /\/auth\/auth\/(login|register|refresh|logout)$/i.test(config.url ?? '');
+    const authEndpoint = /\/auth\/auth\/(login|refresh|logout)$/i.test(config.url ?? '');
     if (authEndpoint) return config;
 
     const token = await getAccessTokenForRequest();

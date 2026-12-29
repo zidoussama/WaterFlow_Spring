@@ -2,6 +2,7 @@ package com.example.demo.Controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -30,9 +31,9 @@ public class AuthController {
 	public ResponseEntity<String> status() {
 		return ResponseEntity.ok("AuthService is running");
 	}
-	
-	 @PostMapping("/register")
-	 public ResponseEntity<String> register(@Valid @RequestBody Register request) {
+	@PreAuthorize("hasRole('ADMIN')")
+	@PostMapping("/register")
+	public ResponseEntity<String> register(@Valid @RequestBody Register request) {
 		 return userService.register(request);
 	 }
 

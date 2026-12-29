@@ -9,7 +9,7 @@ import com.example.demo.dto.UserSummary;
 import com.example.demo.Service.KeycloakUserService;
 @RestController
 @RequestMapping("/auth/admin/users")
-@PreAuthorize("hasAuthority('ROLE_admin')")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminUserController {
 	
 	@Autowired
