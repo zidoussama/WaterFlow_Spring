@@ -9,6 +9,12 @@ export interface TokenResponse {
   refresh_expires_in: number;
 }
 
+export interface CurrentUserProfile {
+  displayName: string;
+  roleLabel: string;
+  initials: string;
+}
+
 let refreshRequest: Promise<string> | null = null;
 
 export function hasAuthSession(): boolean {
@@ -20,14 +26,36 @@ export function getRefreshToken(): string | null {
 }
 
 export function hasRole(role: string): boolean {
-  const payload = getTokenPayload(Cookies.get('token') ?? '');
-  const realmAccess = payload?.['realm_access'];
-  if (typeof realmAccess !== 'object' || realmAccess === null || !('roles' in realmAccess)) {
-    return false;
-  }
+  return getRealmRoles(getTokenPayload(Cookies.get('token') ?? '')).includes(role);
+}
 
-  const roles = realmAccess.roles;
-  return Array.isArray(roles) && roles.includes(role);
+export function getCurrentUserProfile(): CurrentUserProfile {
+  const payload = getTokenPayload(Cookies.get('token') ?? '');
+  const fullName = getStringClaim(payload, 'name');
+  const givenName = getStringClaim(payload, 'given_name');
+  const familyName = getStringClaim(payload, 'family_name');
+  const composedName = [givenName, familyName]
+    .filter((part): part is string => Boolean(part))
+    .join(' ') || null;
+  const displayName = fullName
+    ?? composedName
+    ?? getStringClaim(payload, 'preferred_username')
+    ?? getStringClaim(payload, 'email')
+    ?? 'User';
+  const roles = getRealmRoles(payload);
+  const roleLabel = roles.includes('ADMIN')
+    ? 'Administrator'
+    : roles.includes('MANAGER')
+      ? 'Manager'
+      : 'User';
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
+  return { displayName, roleLabel, initials: initials || 'U' };
 }
 
 export function storeTokens(tokens: TokenResponse): void {
@@ -117,6 +145,21 @@ function getTokenPayload(token: string): Record<string, unknown> | null {
   } catch {
     return null;
   }
+}
+
+function getStringClaim(payload: Record<string, unknown> | null, claim: string): string | null {
+  const value = payload?.[claim];
+  return typeof value === 'string' && value.trim() ? value.trim() : null;
+}
+
+function getRealmRoles(payload: Record<string, unknown> | null): string[] {
+  const realmAccess = payload?.['realm_access'];
+  if (typeof realmAccess !== 'object' || realmAccess === null || !('roles' in realmAccess)) {
+    return [];
+  }
+
+  const roles = realmAccess['roles'];
+  return Array.isArray(roles) ? roles.filter((role): role is string => typeof role === 'string') : [];
 }
 
 export function clearTokens(): void {

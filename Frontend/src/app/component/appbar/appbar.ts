@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { getCurrentUserProfile } from '../../core/services/auth-tokens';
 
 @Component({
   selector: 'app-appbar',
@@ -9,6 +10,7 @@ import { filter } from 'rxjs';
 })
 export class Appbar {
   protected readonly currentSection = signal('Dashboard');
+  protected readonly profile = getCurrentUserProfile();
 
   constructor(private readonly router: Router) {
     this.updateSection(this.router.url);
