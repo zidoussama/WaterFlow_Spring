@@ -15,6 +15,21 @@ export function hasAuthSession(): boolean {
   return Boolean(Cookies.get('token') || Cookies.get('refresh_token'));
 }
 
+export function getRefreshToken(): string | null {
+  return Cookies.get('refresh_token') ?? null;
+}
+
+export function hasRole(role: string): boolean {
+  const payload = getTokenPayload(Cookies.get('token') ?? '');
+  const realmAccess = payload?.['realm_access'];
+  if (typeof realmAccess !== 'object' || realmAccess === null || !('roles' in realmAccess)) {
+    return false;
+  }
+
+  const roles = realmAccess.roles;
+  return Array.isArray(roles) && roles.includes(role);
+}
+
 export function storeTokens(tokens: TokenResponse): void {
   if (!tokens.access_token || !tokens.refresh_token) {
     throw new Error('The authentication service did not return both tokens.');
@@ -80,24 +95,31 @@ function refreshAccessToken(): Promise<string> {
 }
 
 function getTokenExpiration(token: string): number | null {
+  const payload = getTokenPayload(token);
+  if (payload && 'exp' in payload) {
+    const expiration = payload['exp'];
+    return typeof expiration === 'number' ? expiration : null;
+  }
+
+  return null;
+}
+
+function getTokenPayload(token: string): Record<string, unknown> | null {
   const encodedPayload = token.split('.')[1];
   if (!encodedPayload) return null;
 
   try {
     const base64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
     const payload: unknown = JSON.parse(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')));
-    if (typeof payload === 'object' && payload !== null && 'exp' in payload) {
-      const expiration = payload.exp;
-      return typeof expiration === 'number' ? expiration : null;
-    }
+    return typeof payload === 'object' && payload !== null && !Array.isArray(payload)
+      ? payload as Record<string, unknown>
+      : null;
   } catch {
     return null;
   }
-
-  return null;
 }
 
-function clearTokens(): void {
+export function clearTokens(): void {
   Cookies.remove('token', { path: '/' });
   Cookies.remove('refresh_token', { path: '/' });
 }

@@ -44,37 +44,38 @@
       }
     </div>
 
-    <p class="section-title administration">Administration</p>
-    <div class="nav-list">
-      @for (item of administrationItems; track item.label) {
-        <button class="nav-item" [routerLink]="item.route" routerLinkActive="active" type="button">
-          <span class="nav-icon" [attr.aria-label]="item.label" aria-hidden="true">
-            @switch (item.icon) {
-              @case ('bell') {
-                <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+    @if (isAdmin) {
+      <p class="section-title administration">Administration</p>
+      <div class="nav-list">
+        @for (item of administrationItems; track item.label) {
+          <button class="nav-item" [routerLink]="item.route" routerLinkActive="active" type="button">
+            <span class="nav-icon" [attr.aria-label]="item.label" aria-hidden="true">
+              @switch (item.icon) {
+                @case ('bell') {
+                  <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+                }
+                @case ('pulse') {
+                  <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" /></svg>
+                }
+                @case ('settings') {
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.6 8.4 9.4 6.6l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V5.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z" /></svg>
+                }
               }
-              @case ('pulse') {
-                <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" /></svg>
-              }
-              @case ('settings') {
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.6 8.4 9.4 6.6l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V5.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z" /></svg>
-              }
+            </span>
+            <span>{{ item.label }}</span>
+            @if (item.badge) {
+              <span class="badge">{{ item.badge }}</span>
             }
-          </span>
-          <span>{{ item.label }}</span>
-          @if (item.badge) {
-            <span class="badge">{{ item.badge }}</span>
-          }
-        </button>
-      }
-    </div>
+          </button>
+        }
+      </div>
+    }
   </nav>
 
   <div class="status-card">
-    <div class="status-line">
+    <button class="status-line" (click)="logout()" type="button">
       <span class="status-dot"></span>
-      <strong>Systems operational</strong>
-    </div>
-    <p>3 of 3 services online</p>
+      <strong>Logout</strong>
+    </button>
   </div>
 </aside>

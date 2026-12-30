@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { APP_ROLES } from '../../core/models/app-role';
+import { AuthService } from '../../core/services/auth.service';
+import { hasRole } from '../../core/services/auth-tokens';
 
 interface NavItem {
   label: string;
@@ -15,6 +18,11 @@ interface NavItem {
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  protected readonly isAdmin = hasRole(APP_ROLES.ADMIN);
+
   protected readonly workspaceItems: NavItem[] = [
     { label: 'Dashboard', icon: 'grid', route: '/dashboard' },
     { label: 'Reservoirs', icon: 'reservoir', route: '/reservoirs' },
@@ -29,4 +37,14 @@ export class Sidebar {
     { label: 'System Monitoring', icon: 'pulse' },
     { label: 'Settings', icon: 'settings' },
   ];
+
+  protected async logout(): Promise<void> {
+    try {
+      await this.authService.logout();
+    } catch (error: unknown) {
+      console.error('Could not revoke the server session during logout.', error);
+    } finally {
+      await this.router.navigateByUrl('/login');
+    }
+  }
 }

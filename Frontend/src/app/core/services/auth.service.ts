@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import api from './api.service';
-import { storeTokens, TokenResponse } from './auth-tokens';
+import { clearTokens, getRefreshToken, storeTokens, TokenResponse } from './auth-tokens';
 
 export interface RegisterRequest {
   username: string;
@@ -19,5 +19,17 @@ export class AuthService {
 
   async register(request: RegisterRequest): Promise<void> {
     await api.post<string>('/Auth/auth/register', request);
+  }
+
+  async logout(): Promise<void> {
+    const refreshToken = getRefreshToken();
+
+    try {
+      if (refreshToken) {
+        await api.post<string>('/Auth/auth/logout', { refreshToken });
+      }
+    } finally {
+      clearTokens();
+    }
   }
 }
