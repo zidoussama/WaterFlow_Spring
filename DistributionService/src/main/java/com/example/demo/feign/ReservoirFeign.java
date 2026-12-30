@@ -33,7 +33,7 @@ public interface ReservoirFeign {
 	public ResponseEntity<String>DeleteReservoire(@Valid @PathVariable Long id);
 	@PutMapping("/reservoirs/update/{id}")
 	public ResponseEntity<String>UpdateReservooire(@Valid @PathVariable Long id,@Valid @RequestBody Reservoir r);
-	@GetMapping("/reservoirs//statuts")
+	@GetMapping("/reservoirs/statuts")
 	public Map<String,Object> getReservoirsStatuts();
 	
 }
