@@ -13,10 +13,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.example.demo.Dto.Reservoir;
+import com.example.demo.config.FeignInternalAuthConfig;
 
 import jakarta.validation.Valid;
 
-@FeignClient(name = "ReservoirsService")
+@FeignClient(name = "ReservoirsService",configuration = FeignInternalAuthConfig.class)
 public interface ReservoirFeign {
 
 	@GetMapping("/reservoirs/{id}")

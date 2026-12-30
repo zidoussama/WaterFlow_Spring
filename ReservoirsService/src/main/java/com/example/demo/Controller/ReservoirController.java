@@ -30,6 +30,7 @@ public class ReservoirController {
 	
 	
 	@GetMapping("/{id}")
+	@PreAuthorize("hasRole('MANAGER') or hasRole( 'INTERNAL_SERVICE')")
 	public ReservoirDto getReservoirById(@Valid @PathVariable Long id) {
 		return ReservoirDto.toDto(reservoirService.getReservoirById(id));
 	}
@@ -55,10 +56,12 @@ public class ReservoirController {
 		return reservoirService.deleteReservoir(id);
 	}
 	@PutMapping("/update/{id}")
+	@PreAuthorize("hasRole('MANAGER') or hasRole( 'INTERNAL_SERVICE')")
 	public ResponseEntity<String>UpdateReservooire(@Valid @PathVariable Long id,@Valid @RequestBody ReservoirDto r){
 		return reservoirService.updateReservoir(id,ReservoirDto.toEntity(r));
 	}
 	@GetMapping("/statuts")
+	@PreAuthorize("hasRole('MANAGER') or hasRole( 'INTERNAL_SERVICE')")
 	public Map<String,Object> getReservoirsStatuts() {
 	    return reservoirService.Status();
 	}
