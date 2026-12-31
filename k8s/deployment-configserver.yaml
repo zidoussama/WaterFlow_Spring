@@ -40,7 +40,6 @@ spec:
                 secretKeyRef:
                   name: my-secret
                   key: GITLAB_PASSWORD
-
             - name: ENCRYPT_KEY
               valueFrom:
                 secretKeyRef:
