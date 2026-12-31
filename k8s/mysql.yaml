@@ -60,11 +60,19 @@ spec:
           volumeMounts:
             - name: mysql-volume
               mountPath: /var/lib/mysql
+            - name: mysql-init
+              mountPath: /docker-entrypoint-initdb.d/init.sh
+              subPath: init.sh
+              readOnly: true
 
       volumes:
         - name: mysql-volume
           persistentVolumeClaim:
             claimName: mysql-pvc
+        - name: mysql-init
+          configMap:
+            name: mysql-init
+            defaultMode: 0755
 
 ---
 apiVersion: v1
