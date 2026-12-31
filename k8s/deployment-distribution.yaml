@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: distributionservice
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: distributionservice
+  template:
+    metadata:
+      labels:
+        app: distributionservice
+    spec:
+      #imagePullSecrets:
+       # - name: gitlab-registry-secret
+      containers:
+        - name: distributionservice
+          image: registry.gitlab.com/zidoussama/waterflow_config/images/distributionservice:latest
+          ports:
+            - containerPort: 9098
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: CONFIG_URL
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: CONFIG_URL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributionservice
+  namespace: microservices
+spec:
+  selector:
+    app: distributionservice
+  type: ClusterIP
+  ports:
+    - port: 9098          # port interne du service
+      targetPort: 9098    # port dans le container

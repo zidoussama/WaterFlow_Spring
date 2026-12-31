@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-server
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-server
+  template:
+    metadata:
+      labels:
+        app: config-server
+    spec:
+      containers:
+        - name: config-server
+          image: registry.gitlab.com/zidoussama/waterflow_config/images/config_server:latest
+          ports:
+            - containerPort: 9097
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+
+            - name: GIT_URI
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: GIT_URI
+
+            - name: GIT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: GIT_USERNAME
+
+            - name: GIT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: GIT_PASSWORD
+
+            - name: ENCRYPT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: ENCRYPT_KEY
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-server
+  namespace: microservices
+spec:
+  selector:
+    app: config-server
+  ports:
+    - port: 9097
+      targetPort: 9097
+  type: ClusterIP

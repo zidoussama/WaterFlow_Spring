@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservoirsservice
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reservoirsservice
+  template:
+    metadata:
+      labels:
+        app: reservoirsservice
+    spec:
+      #imagePullSecrets:
+       # - name: gitlab-registry-secret
+      containers:
+        - name: reservoirsservice
+          image: registry.gitlab.com/zidoussama/waterflow_config/images/reservoirsservice:latest
+          ports:
+            - containerPort: 9096
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: CONFIG_URL
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: CONFIG_URL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservoirsservice
+  namespace: microservices
+spec:
+  selector:
+    app: reservoirsservice
+  type: ClusterIP
+
+  ports:
+    - port: 9096          # port interne du service
+      targetPort: 9096    # port dans le container

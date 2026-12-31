@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: authservice
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: authservice
+  template:
+    metadata:
+      labels:
+        app: authservice
+    spec:
+      #imagePullSecrets:
+      #  - name: gitlab-registry-secret
+      containers:
+        - name: authservice
+          image: registry.gitlab.com/zidoussama/waterflow_config/images/authservice:latest
+          ports:
+            - containerPort: 9093
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: CONFIG_URL
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: CONFIG_URL
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authservice
+  namespace: microservices
+spec:
+  selector:
+    app: authservice
+  type: clusterIP
+  ports:
+    - port: 9093        # port interne du service
+      targetPort: 9093   # port dans le container
+

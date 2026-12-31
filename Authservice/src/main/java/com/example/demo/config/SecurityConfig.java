@@ -33,14 +33,14 @@ public class SecurityConfig {
 						"/auth/login",
 						"/auth/refresh",
 						"/auth/logout").permitAll()
-				.requestMatchers("/api/auth/public/**").permitAll()
+				.requestMatchers("/auth/public/**").permitAll()
 				.requestMatchers(
 						"/swagger-ui.html",
 						"/swagger-ui/**",
 						"/v3/api-docs/**",
 						"/actuator/health").permitAll()
 				.requestMatchers(HttpMethod.GET,
-						"/api/auth/public/**",
+						"/auth/public/**",
 						"/actuator/health",
 						"/swagger-ui.html",
 						"/swagger-ui/**",
@@ -49,7 +49,7 @@ public class SecurityConfig {
 				)
 		.oauth2ResourceServer(oauth2 -> oauth2.jwt(
 				jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
-		.oauth2Login(oauth -> oauth.defaultSuccessUrl("/api/auth/me", false))
+		.oauth2Login(oauth -> oauth.defaultSuccessUrl("/auth/me", false))
 		.logout(logout -> logout.logoutUrl("/logout")
 				.logoutSuccessUrl("/")
 				.invalidateHttpSession(true)

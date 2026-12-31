@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-server
+  namespace: microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-server
+  template:
+    metadata:
+      labels:
+        app: gateway-server
+    spec:
+      #imagePullSecrets:
+      #  - name: gitlab-registry-secret
+      containers:
+        - name: gateway-server
+          image: registry.gitlab.com/zidoussama/waterflow_config/images/apigateway:latest
+          ports:
+            - containerPort: 9099
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: CONFIG_URL
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: CONFIG_URL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway-server
+  namespace: microservices
+spec:
+  selector:
+    app: gateway-server
+  type: NodePort
+  ports:
+    - port: 9099          # port interne du service
+      targetPort: 9099    # port dans le container
+      nodePort: 30099     # port accessible depuis ta machine (externe)
