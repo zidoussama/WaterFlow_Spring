@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: authservice
-  type: clusterIP
+  type: ClusterIP
   ports:
     - port: 9093        # port interne du service
       targetPort: 9093   # port dans le container

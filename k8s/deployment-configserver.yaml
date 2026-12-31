@@ -16,29 +16,30 @@ spec:
       containers:
         - name: config-server
           image: registry.gitlab.com/zidoussama/waterflow_config/images/config_server:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 9097
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: "prod"
 
-            - name: GIT_URI
+            - name: GITLAB_REGISTRY_URL
               valueFrom:
                 secretKeyRef:
                   name: my-secret
-                  key: GIT_URI
+                  key: GITLAB_REGISTRY_URL
 
-            - name: GIT_USERNAME
+            - name: GITLAB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: my-secret
-                  key: GIT_USERNAME
+                  key: GITLAB_USERNAME
 
-            - name: GIT_PASSWORD
+            - name: GITLAB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: my-secret
-                  key: GIT_PASSWORD
+                  key: GITLAB_PASSWORD
 
             - name: ENCRYPT_KEY
               valueFrom:
