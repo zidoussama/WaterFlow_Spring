@@ -67,6 +67,11 @@ export class Dashboard implements OnInit {
     const availableRate = statistics.totalCurrentLevel > 0
       ? Math.round((availableWater / statistics.totalCurrentLevel) * 100)
       : 0;
+    const criticalReservoirCount = data.reservoirs
+      .filter((reservoir) => this.getReservoirStatus(reservoir.statut, reservoir.capacite > 0
+        ? Math.min(100, Math.max(0, Math.round((reservoir.niveauActuel / reservoir.capacite) * 100)))
+        : 0) === 'critical')
+      .length;
 
     return [
       { label: 'Total Reservoirs', value: String(statistics.nbReservoirs), detail: 'Across the network', icon: 'reservoir', accent: 'blue' },
@@ -74,7 +79,7 @@ export class Dashboard implements OnInit {
       { label: 'Available Water', value: this.formatVolume(availableWater), detail: `${availableRate}% of stored water available`, icon: 'drop', accent: 'cyan' },
       { label: 'Allocated Water', value: this.formatVolume(statistics.totalVolumeAtribue), detail: `${allocationRate}% of stored water`, icon: 'allocation', accent: 'indigo' },
       { label: 'Agricultural Regions', value: String(statistics.NbRegion), detail: 'Managed regions', icon: 'map', accent: 'green' },
-      { label: 'Critical Reservoirs', value: String(statistics.countCritique), detail: statistics.countCritique ? 'Requires attention' : 'No critical reservoirs', icon: 'warning', accent: 'red', alert: statistics.countCritique > 0 },
+      { label: 'Critical Reservoirs', value: String(criticalReservoirCount), detail: criticalReservoirCount ? 'Requires attention' : 'No critical reservoirs', icon: 'warning', accent: 'red', alert: criticalReservoirCount > 0 },
     ];
   });
 
@@ -90,11 +95,7 @@ export class Dashboard implements OnInit {
         level,
         current: reservoir.niveauActuel,
         capacity: reservoir.capacite,
-        status: status === 'CRITIQUE' || level < 25
-          ? 'critical'
-          : status === 'ALERTE' || level < 50
-            ? 'warning'
-            : 'normal',
+        status: this.getReservoirStatus(status, level),
       };
     }),
   );
@@ -239,5 +240,13 @@ export class Dashboard implements OnInit {
     return new Intl.DateTimeFormat('en', {
       dateStyle: 'medium',
     }).format(new Date(value));
+  }
+
+  private getReservoirStatus(status: string, level: number): ReservoirSummary['status'] {
+    return status.toUpperCase() === 'CRITIQUE' || level < 20
+      ? 'critical'
+      : status.toUpperCase() === 'ALERTE' || level < 50
+        ? 'warning'
+        : 'normal';
   }
 }
