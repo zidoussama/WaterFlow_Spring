@@ -18,7 +18,7 @@ describe('Appbar', () => {
     Cookies.remove('token', { path: '/' });
   });
 
-  it('shows profile details from the access token and omits the notification button', () => {
+  it('shows token-based profile details without search or notification controls', () => {
     const payload = btoa(JSON.stringify({
       given_name: 'Jane',
       family_name: 'Doe',
@@ -33,6 +33,7 @@ describe('Appbar', () => {
     expect(appbar.textContent).toContain('Jane Doe');
     expect(appbar.textContent).toContain('Manager');
     expect(appbar.querySelector('.avatar')?.textContent).toContain('JD');
+    expect(appbar.querySelector('.search')).toBeNull();
     expect(appbar.querySelector('.notification')).toBeNull();
   });
 });
