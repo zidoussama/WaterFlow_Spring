@@ -28,6 +28,16 @@ spec:
                 secretKeyRef:
                   name: my-secret
                   key: CONFIG_URL
+            - name: DATABASE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: DATABASE_USERNAME
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: DATABASE_PASSWORD
 
 
 ---

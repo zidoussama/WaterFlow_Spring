@@ -13,6 +13,56 @@ spec:
       labels:
         app: keycloak
     spec:
+      initContainers:
+        - name: ensure-keycloak-database-user
+          image: mysql:8.0
+          command:
+            - /bin/bash
+            - -ec
+            - |
+              export MYSQL_PWD="${MYSQL_ROOT_PASSWORD}"
+
+              escape_sql() {
+                local value="$1"
+                value="${value//\\/\\\\}"
+                value="${value//\'/\\\'}"
+                printf '%s' "$value"
+              }
+
+              attempt=0
+              until mysql --protocol=TCP --connect-timeout=5 -h mysql-service -uroot -e 'SELECT 1' >/dev/null 2>&1; do
+                attempt=$((attempt + 1))
+                if [ "$attempt" -ge 60 ]; then
+                  echo "MySQL did not become available for Keycloak database setup" >&2
+                  exit 1
+                fi
+                sleep 5
+              done
+
+              db_user="$(escape_sql "$KEYCLOAK_DB_USERNAME")"
+              db_password="$(escape_sql "$KEYCLOAK_DB_PASSWORD")"
+              mysql --protocol=TCP -h mysql-service -uroot <<SQL
+              CREATE DATABASE IF NOT EXISTS keycloak;
+              CREATE USER IF NOT EXISTS '${db_user}'@'%' IDENTIFIED BY '${db_password}';
+              ALTER USER '${db_user}'@'%' IDENTIFIED BY '${db_password}';
+              GRANT ALL PRIVILEGES ON keycloak.* TO '${db_user}'@'%';
+              SQL
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: KEYCLOAK_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: KEYCLOAK_DB_USERNAME
+            - name: KEYCLOAK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: KEYCLOAK_DB_PASSWORD
       containers:
         - name: keycloak
           image: quay.io/keycloak/keycloak:26.8.4
@@ -41,8 +91,7 @@ spec:
               value: "mysql"
 
             - name: KC_DB_URL
-              value: "jdbc:mysql://mysql-service:3306/keycloak?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC"
-
+              value: "jdbc:mysql://mysql-service:3306/keycloak?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
             - name: KC_DB_USERNAME
               valueFrom:
                 secretKeyRef:
@@ -59,7 +108,7 @@ spec:
               value: "true"
 
             - name: KC_HOSTNAME
-              value: "http://localhost:30081"
+              value: "http://keycloak:8080"
 ---
 apiVersion: v1
 kind: Service

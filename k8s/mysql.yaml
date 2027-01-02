@@ -42,6 +42,17 @@ spec:
                   name: my-secret
                   key: DATABASE_PASSWORD
 
+            - name: KEYCLOAK_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: KEYCLOAK_DB_USERNAME
+
+            - name: KEYCLOAK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: KEYCLOAK_DB_PASSWORD
 
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
