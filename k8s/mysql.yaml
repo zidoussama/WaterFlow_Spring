@@ -42,11 +42,6 @@ spec:
                   name: my-secret
                   key: DATABASE_PASSWORD
 
-            - name: MYSQL_DATABASE
-              valueFrom:
-                secretKeyRef:
-                  name: my-secret
-                  key: MYSQL_DATABASE
 
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
